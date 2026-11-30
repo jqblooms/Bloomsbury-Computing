@@ -191,6 +191,13 @@
         },
         {
           "code": "",
+          "title": "Term 1b Test",
+          "lessons": [
+            "y9-term1b-test"
+          ]
+        },
+        {
+          "code": "",
           "title": "Anti-Bullying Week",
           "lessons": [
             "y9-abw"
@@ -363,7 +370,8 @@
           "code": "",
           "title": "Exam Practice",
           "lessons": [
-            "y11-exam-scripts"
+            "y11-exam-scripts",
+            "y11-term1b-test"
           ]
         }
       ]

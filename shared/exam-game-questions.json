@@ -12437,6 +12437,496 @@
    ]
   },
   {
+   "setId": "y9-search-strings",
+   "title": "Binary Search and Strings",
+   "year": "Year 9",
+   "unit": "Unit 2 Algorithm Design and Text Programming",
+   "questions": [
+    {
+     "qid": "y9s-own-linear",
+     "text": "A linear search looks for the target 18 in this list.\nIndex 1 to 8: 12, 45, 7, 30, 18, 52, 9, 26\nState how many comparisons the linear search makes.\nNumber of comparisons ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A linear search looks for the target 18 in this list.\nIndex 1 to 8: 12, 45, 7, 30, 18, 52, 9, 26"
+      },
+      {
+       "type": "para",
+       "text": "State how many comparisons the linear search makes."
+      },
+      {
+       "type": "line",
+       "label": "Number of comparisons"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-linear-none",
+     "text": "A linear search looks for the target 40 in this list.\nIndex 1 to 7: 31, 8, 64, 15, 47, 22, 9\nState how many comparisons the linear search makes.\nNumber of comparisons ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A linear search looks for the target 40 in this list.\nIndex 1 to 7: 31, 8, 64, 15, 47, 22, 9"
+      },
+      {
+       "type": "para",
+       "text": "State how many comparisons the linear search makes."
+      },
+      {
+       "type": "line",
+       "label": "Number of comparisons"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-middle",
+     "text": "A binary search has Low = 10 and High = 15.\nState the middle index.\nMiddle index ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A binary search has Low = 10 and High = 15."
+      },
+      {
+       "type": "para",
+       "text": "State the middle index."
+      },
+      {
+       "type": "line",
+       "label": "Middle index"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-first",
+     "text": "A binary search looks for the target 50 in this ordered list.\nIndex 1 to 9: 3, 11, 16, 24, 29, 35, 42, 50, 58\nState the value of the first item the binary search checks.\nValue ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A binary search looks for the target 50 in this ordered list.\nIndex 1 to 9: 3, 11, 16, 24, 29, 35, 42, 50, 58"
+      },
+      {
+       "type": "para",
+       "text": "State the value of the first item the binary search checks."
+      },
+      {
+       "type": "line",
+       "label": "Value"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-second",
+     "text": "A binary search looks for the target 17 in this ordered list.\nIndex 1 to 10: 4, 10, 17, 23, 30, 36, 45, 51, 60, 68\nState the value of the second item the binary search checks.\nValue ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A binary search looks for the target 17 in this ordered list.\nIndex 1 to 10: 4, 10, 17, 23, 30, 36, 45, 51, 60, 68"
+      },
+      {
+       "type": "para",
+       "text": "State the value of the second item the binary search checks."
+      },
+      {
+       "type": "line",
+       "label": "Value"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-count",
+     "text": "A binary search looks for the target 63 in this ordered list.\nIndex 1 to 11: 2, 7, 13, 19, 25, 31, 38, 44, 56, 63, 71\nState how many comparisons the binary search makes.\nNumber of comparisons ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A binary search looks for the target 63 in this ordered list.\nIndex 1 to 11: 2, 7, 13, 19, 25, 31, 38, 44, 56, 63, 71"
+      },
+      {
+       "type": "para",
+       "text": "State how many comparisons the binary search makes."
+      },
+      {
+       "type": "line",
+       "label": "Number of comparisons"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-ordered",
+     "text": "Tick (✓) one box to identify the list that a binary search can be used on.\nA 15, 8, 20, 12, 27\nB 8, 12, 15, 20, 27\nC 8, 15, 12, 27, 20\nD 12, 8, 15, 20, 27\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Tick (✓) one box to identify the list that a binary search can be used on."
+      },
+      {
+       "type": "options",
+       "items": [
+        "15, 8, 20, 12, 27",
+        "8, 12, 15, 20, 27",
+        "8, 15, 12, 27, 20",
+        "12, 8, 15, 20, 27"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-describe",
+     "text": "Describe how a binary search finds a target in a list.\n[3]",
+     "marks": 3,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Describe how a binary search finds a target in a list."
+      },
+      {
+       "type": "lines",
+       "rows": 4
+      },
+      {
+       "type": "para",
+       "text": "[3]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-faster",
+     "text": "A list of 1000 items is in order.\nGive one reason why a binary search is usually faster than a linear search on this list.\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A list of 1000 items is in order.\nGive one reason why a binary search is usually faster than a linear search on this list."
+      },
+      {
+       "type": "lines",
+       "rows": 2
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-length",
+     "text": "1  DECLARE Place : STRING\n2  Place ← \"Ko Samui\"\n3  OUTPUT LENGTH(Place)\nState the output.\nOutput ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "pseudocode",
+       "numbered": true,
+       "lines": [
+        "DECLARE Place : STRING",
+        "Place ← \"Ko Samui\"",
+        "OUTPUT LENGTH(Place)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "State the output."
+      },
+      {
+       "type": "line",
+       "label": "Output"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-length-case",
+     "text": "1  DECLARE Code : STRING\n2  Code ← \"Bus 7-a\"\n3  Code ← UCASE(Code)\n4  OUTPUT LENGTH(Code)\nState the output.\nOutput ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "pseudocode",
+       "numbered": true,
+       "lines": [
+        "DECLARE Code : STRING",
+        "Code ← \"Bus 7-a\"",
+        "Code ← UCASE(Code)",
+        "OUTPUT LENGTH(Code)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "State the output."
+      },
+      {
+       "type": "line",
+       "label": "Output"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-ucase",
+     "text": "1  DECLARE Room : STRING\n2  Room ← \"Lab 4b\"\n3  OUTPUT UCASE(Room)\nTick (✓) one box to identify the output.\nA Lab 4b\nB LAB4B\nC LAB 4B\nD lab 4b\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "pseudocode",
+       "numbered": true,
+       "lines": [
+        "DECLARE Room : STRING",
+        "Room ← \"Lab 4b\"",
+        "OUTPUT UCASE(Room)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Tick (✓) one box to identify the output."
+      },
+      {
+       "type": "options",
+       "items": [
+        "Lab 4b",
+        "LAB4B",
+        "LAB 4B",
+        "lab 4b"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-store",
+     "text": "1  DECLARE Name : STRING\n2  Name ← \"Ploy\"\n3  OUTPUT UCASE(Name)\n4  OUTPUT Name\nTick (✓) one box to identify what line 4 outputs.\nA Ploy\nB PLOY\nC ploy\nD UCASE(Name)\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "pseudocode",
+       "numbered": true,
+       "lines": [
+        "DECLARE Name : STRING",
+        "Name ← \"Ploy\"",
+        "OUTPUT UCASE(Name)",
+        "OUTPUT Name"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Tick (✓) one box to identify what line 4 outputs."
+      },
+      {
+       "type": "options",
+       "items": [
+        "Ploy",
+        "PLOY",
+        "ploy",
+        "UCASE(Name)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-compare",
+     "text": "1  DECLARE Reply : STRING\n2  INPUT Reply\n3  IF Reply = \"no\" THEN\n4      OUTPUT \"Stop\"\n5  ELSE\n6      OUTPUT \"Go\"\n7  ENDIF\nThe user inputs No. State the output.\nOutput ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "pseudocode",
+       "numbered": true,
+       "lines": [
+        "DECLARE Reply : STRING",
+        "INPUT Reply",
+        "IF Reply = \"no\" THEN",
+        "    OUTPUT \"Stop\"",
+        "ELSE",
+        "    OUTPUT \"Go\"",
+        "ENDIF"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user inputs No. State the output."
+      },
+      {
+       "type": "line",
+       "label": "Output"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-if-line",
+     "text": "A program inputs a city into the variable Town. It must accept rome, Rome and ROME.\nTick (✓) one box to identify the IF line that accepts all three.\nA IF LCASE(Town) = \"Rome\" THEN\nB IF Town = \"Rome\" THEN\nC IF UCASE(Town) = \"Rome\" THEN\nD IF LCASE(Town) = \"rome\" THEN\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A program inputs a city into the variable Town. It must accept rome, Rome and ROME."
+      },
+      {
+       "type": "para",
+       "text": "Tick (✓) one box to identify the IF line that accepts all three."
+      },
+      {
+       "type": "options",
+       "items": [
+        "IF LCASE(Town) = \"Rome\" THEN",
+        "IF Town = \"Rome\" THEN",
+        "IF UCASE(Town) = \"Rome\" THEN",
+        "IF LCASE(Town) = \"rome\" THEN"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-limit",
+     "text": "1  DECLARE Pin : STRING\n2  INPUT Pin\n3  IF LENGTH(Pin) >= 6 THEN\n4      OUTPUT \"Accepted\"\n5  ELSE\n6      OUTPUT \"Too short\"\n7  ENDIF\nThe user inputs ab 123. State the output.\nOutput ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "pseudocode",
+       "numbered": true,
+       "lines": [
+        "DECLARE Pin : STRING",
+        "INPUT Pin",
+        "IF LENGTH(Pin) >= 6 THEN",
+        "    OUTPUT \"Accepted\"",
+        "ELSE",
+        "    OUTPUT \"Too short\"",
+        "ENDIF"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user inputs ab 123. State the output."
+      },
+      {
+       "type": "line",
+       "label": "Output"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-loop",
+     "text": "1  DECLARE Word : STRING\n2  DECLARE Long : INTEGER\n3  DECLARE Count : INTEGER\n4  Long ← 0\n5  FOR Count ← 1 TO 4\n6      INPUT Word\n7      IF LENGTH(Word) > 4 THEN\n8          Long ← Long + 1\n9      ENDIF\n10  NEXT Count\n11  OUTPUT Long\nThe user inputs tree, apples, lemon and sun. State the output.\nOutput ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "pseudocode",
+       "numbered": true,
+       "lines": [
+        "DECLARE Word : STRING",
+        "DECLARE Long : INTEGER",
+        "DECLARE Count : INTEGER",
+        "Long ← 0",
+        "FOR Count ← 1 TO 4",
+        "    INPUT Word",
+        "    IF LENGTH(Word) > 4 THEN",
+        "        Long ← Long + 1",
+        "    ENDIF",
+        "NEXT Count",
+        "OUTPUT Long"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user inputs tree, apples, lemon and sun. State the output."
+      },
+      {
+       "type": "line",
+       "label": "Output"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y9s-own-write",
+     "text": "A nickname must have at most 10 characters. The nickname is stored in the variable Nickname.\nWrite an IF line that is TRUE when the nickname is too long.\nIF line ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A nickname must have at most 10 characters. The nickname is stored in the variable Nickname."
+      },
+      {
+       "type": "para",
+       "text": "Write an IF line that is TRUE when the nickname is too long."
+      },
+      {
+       "type": "line",
+       "label": "IF line"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "setId": "y10-unit3-1-practice",
    "title": "Unit 3.1 Revision: All Topics",
    "year": "Year 10",
@@ -13006,11 +13496,29 @@
   },
   {
    "setId": "y9-term1b-revision",
-   "title": "Year 9 Pseudocode and Loops Revision",
+   "title": "Year 9 Term 1b Revision",
    "year": "Year 9",
    "unit": "Unit 3 Pseudocode and Software Development",
    "questions": [],
    "qids": [
+    "y9s-own-linear",
+    "y9s-own-linear-none",
+    "y9s-own-middle",
+    "y9s-own-first",
+    "y9s-own-second",
+    "y9s-own-count",
+    "y9s-own-ordered",
+    "y9s-own-describe",
+    "y9s-own-faster",
+    "y9s-own-length",
+    "y9s-own-length-case",
+    "y9s-own-ucase",
+    "y9s-own-store",
+    "y9s-own-compare",
+    "y9s-own-if-line",
+    "y9s-own-limit",
+    "y9s-own-loop",
+    "y9s-own-write",
     "y9p-24j22-7a",
     "y9p-24j21-4a",
     "y9p-own-lines",
@@ -13109,6 +13617,141 @@
     "y6s-add-word",
     "y6s-write-mango",
     "y6s-write-dentist"
+   ]
+  },
+  {
+   "setId": "y11-term1b-revision",
+   "title": "Year 11 Term 1b Revision",
+   "year": "Year 11",
+   "unit": "1 Data Representation",
+   "questions": [],
+   "qids": [
+    "ns-24j12-3a",
+    "ns-23j13-1a",
+    "ns-23n12-2a",
+    "ns-24n11-3ci",
+    "ns-24n11-3cii",
+    "ns-24m12-8ai",
+    "ns-24m12-8aii",
+    "ns-25j12-1c",
+    "ns-24n11-3bi",
+    "ns-25j13-1ci",
+    "ns-23j13-1b",
+    "ns-25j13-1cii",
+    "ns-24n11-3bii",
+    "ns-25j12-1d",
+    "ns-24j13-3c",
+    "ns-24j13-3d",
+    "ns-23j11-1b",
+    "ns-23n13-2b",
+    "ns-23n13-2c",
+    "ns-24j11-2b",
+    "ns-25j11-2ci",
+    "ns-23j12-2c",
+    "ns-24n13-1ci",
+    "ns-23j12-2d",
+    "ls-23j12-2bi",
+    "ls-23j12-2bii",
+    "ls-23j13-1ci",
+    "ls-23j13-1cii",
+    "ls-23n12-2c",
+    "ls-24j11-3a",
+    "ls-24j11-3b",
+    "ls-24m12-8c",
+    "ls-24n11-3ciii",
+    "ls-24n12-3di",
+    "ls-24n12-3dii",
+    "ls-25j13-1ciii",
+    "ls-25n12-2b",
+    "ls-26m12-6c",
+    "ls-own-sensor",
+    "ls-own-register",
+    "ls-own-score",
+    "ls-own-odd",
+    "ls-own-effect8",
+    "ls-own-lost",
+    "tc-23j11-1c",
+    "tc-23n12-2d",
+    "tc-23n13-2d",
+    "tc-24m12-8bi",
+    "tc-24m12-8bii",
+    "tc-24j11-3c",
+    "tc-24j12-3d",
+    "tc-24j13-3e",
+    "tc-24n12-3e",
+    "tc-24n13-1e",
+    "tc-25j12-1g",
+    "tc-25j13-1d",
+    "tc-25n11-1f",
+    "tc-25n13-1d",
+    "tc-26m12-6d",
+    "tc-26j12-1ci",
+    "tc-26j12-1cii",
+    "tc-26j12-1ciii",
+    "tc-26j13-8di",
+    "tc-26j13-8dii",
+    "tc-own-freezer",
+    "tc-own-read40",
+    "tc-own-weather",
+    "tc-own-lift",
+    "ov-23j11-1e",
+    "ov-23j13-1d",
+    "ov-23n12-2e",
+    "ov-24n13-1d",
+    "ov-25m12-1c",
+    "ov-25j12-1f",
+    "ov-25n12-2a",
+    "ov-26j11-3f",
+    "ov-own-score",
+    "ov-own-steps",
+    "ov-own-plain",
+    "ov-own-carpark",
+    "ov-own-will-1",
+    "ov-own-will-2",
+    "ov-own-will-3",
+    "ov-own-will-4",
+    "ov-own-what",
+    "ov-own-lost",
+    "ov-own-largest",
+    "ov-own-keeps",
+    "ov-own-tick",
+    "add-23j11-1d",
+    "add-24j12-3c",
+    "add-25j12-1e",
+    "add-23n13-2e",
+    "add-25n11-1e",
+    "add-25m12-1b",
+    "add-24n11-3d",
+    "add-26m12-6e",
+    "add-23j13-1d",
+    "add-26j11-3f",
+    "add-own-1",
+    "add-own-2",
+    "add-own-3",
+    "add-own-4",
+    "add-own-5",
+    "add-own-6",
+    "add-own-7",
+    "add-own-8",
+    "add-own-9",
+    "add-own-10",
+    "y11g-24n21-2",
+    "y11g-23n23-6a",
+    "y11g-22m12-3a",
+    "y11g-22j13-3a",
+    "y11g-24n23-8",
+    "y11g-own-tables",
+    "y11g-own-not1",
+    "y11g-own-not0",
+    "y11g-own-shape-not",
+    "y11g-own-shape-and",
+    "y11g-own-shape-or",
+    "y11g-own-and01",
+    "y11g-own-or01",
+    "y11g-own-car",
+    "y11g-own-bell",
+    "y11g-own-rows",
+    "y11g-own-expr"
    ]
   }
  ]

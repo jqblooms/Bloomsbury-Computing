@@ -1,0 +1,40 @@
+{
+ "id": "y11-term1b-test",
+ "label": "Term 1b Test",
+ "steps": [
+  {
+   "id": "title",
+   "label": "Term 1b Test",
+   "content": "<div class=\"lesson-title-slide\"><p class=\"lesson-title-kicker\">Number Systems and Logic Gates</p><h2 class=\"lesson-h2\">Term 1b Test</h2><p>Year 11</p></div><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">Which topic will you practise most today, and why?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Each person names their own topic and gives a reason. There is no single right answer.</p></div></details><p class=\"lesson-lead\"><strong>1 minute.</strong> </p><ul class=\"lesson-facts\"><li><strong>First:</strong> 20 minutes of exam questions in Data Bridge.</li><li><strong>Then:</strong> a 30-minute test on this website.</li><li><strong>Topics:</strong> binary, denary and hexadecimal, binary addition and overflow, logical shifts, two's complement, NOT, AND and OR.</li></ul>"
+  },
+  {
+   "id": "how-to-play",
+   "label": "Data Bridge: Use Your Notes",
+   "content": "<h2 class=\"lesson-h2\">Data Bridge: Use Your Notes</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">Why answer from your notes, and not from memory alone?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Checking your notes while you answer fixes a gap before the test.</p></div></details><p class=\"lesson-lead\"><strong>1 minute.</strong> </p><ol class=\"lesson-facts\" style=\"font-size:22px;line-height:1.6\"><li><strong>Open your notes</strong> with the pen icon at the top.</li><li><strong>Answer the exam questions</strong> on number systems and logic gates to earn coins, then build a bridge to get the truck across.</li><li><strong>If the bridge breaks</strong>, answer new questions to earn coins, then try the same level again.</li></ol>"
+  },
+  {
+   "id": "game",
+   "label": "Play: Data Bridge",
+   "type": "embedded-app",
+   "appId": "bridge-builder",
+   "embedContainerId": "y11t1b-game",
+   "content": "<h2 class=\"lesson-h2\">Play: Data Bridge</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">Why write the place values on paper first, even in a game?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Each step on paper can be checked. A step done only in your head is easy to slip on.</p></div></details><p class=\"lesson-lead\"><strong>20 minutes.</strong> Earn coins with exam questions on every topic, then build. Stop when your teacher starts the test.</p><div id=\"y11t1b-game\"></div>",
+   "embedQuery": "set=y11-term1b-revision&goal=3"
+  },
+  {
+   "id": "how-it-works",
+   "label": "How the Test Works",
+   "content": "<h2 class=\"lesson-h2\">How the Test Works</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">Why show your working, even when you know the answer?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Some marks are for the working. A wrong answer with good working can still earn marks.</p></div></details><p class=\"lesson-lead\"><strong>3 minutes.</strong> </p><ul class=\"lesson-facts\"><li>You have <strong>30 minutes</strong>. The time left is shown at the top of the paper.</li><li>Your answers <strong>save as you type</strong>.</li><li>Where a question says <strong>show your working</strong>, write it in the working space. The working earns marks.</li><li>You hand in <strong>once</strong>. Press <strong>Submit paper</strong> when you finish. When the time is up, your answers are handed in for you.</li><li>Your teacher checks the marking, then gives you all of your marks at once.</li></ul>"
+  },
+  {
+   "id": "test",
+   "label": "The Test",
+   "type": "app-link",
+   "appId": "tests",
+   "buttonId": "y11t1b-open-test",
+   "content": "<h2 class=\"lesson-h2\">The Test</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">You finish early. What should you do, and why?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Check every answer again, one step at a time. A slip found now still earns the mark.</p></div></details><p class=\"lesson-lead\"><strong>30 minutes.</strong> Wait until your teacher says the test is open. Then press the button and open Year 11 Term 1b Test.</p><p><button type=\"button\" class=\"donow-btn\" id=\"y11t1b-open-test\">Open the test</button></p>"
+  }
+ ],
+ "validators": {},
+ "pseudocodeValidators": {}
+}

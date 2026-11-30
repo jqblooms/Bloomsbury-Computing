@@ -1,0 +1,40 @@
+{
+ "id": "y9-term1b-test",
+ "label": "Term 1b Test",
+ "steps": [
+  {
+   "id": "title",
+   "label": "Term 1b Test",
+   "content": "<div class=\"lesson-title-slide\"><p class=\"lesson-title-kicker\">Pseudocode and Software Development</p><h2 class=\"lesson-h2\">Term 1b Test</h2><p>Year 9</p></div><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">Which of the four topics do you find hardest?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Each person names their own. Practise that topic most in the next 20 minutes.</p></div></details><p class=\"lesson-lead\"><strong>1 minute.</strong> </p><ul class=\"lesson-facts\"><li><strong>First:</strong> 20 minutes of revision with Data Bridge.</li><li><strong>Then:</strong> a 30-minute test on this website.</li><li><strong>Topics:</strong> binary search, string manipulation, following and correcting pseudocode, algorithms with loops.</li></ul>"
+  },
+  {
+   "id": "how-to-play",
+   "label": "Data Bridge: Use Your Notes",
+   "content": "<h2 class=\"lesson-h2\">Data Bridge: Use Your Notes</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">Why answer from your notes, and not from memory alone?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Checking your notes while you answer fixes a gap before the test.</p></div></details><p class=\"lesson-lead\"><strong>1 minute.</strong> </p><ol class=\"lesson-facts\" style=\"font-size:22px;line-height:1.6\"><li><strong>Open your notes</strong> with the pen icon at the top.</li><li><strong>Answer the exam questions</strong> on searching, strings, following code and loops to earn coins, then build a bridge to get the truck across.</li><li><strong>If the bridge breaks</strong>, answer new questions to earn coins, then try the same level again.</li></ol>"
+  },
+  {
+   "id": "game",
+   "label": "Play: Data Bridge",
+   "type": "embedded-app",
+   "appId": "bridge-builder",
+   "embedContainerId": "y9t1b-game",
+   "content": "<h2 class=\"lesson-h2\">Play: Data Bridge</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">Why trace each program on paper, even in a game?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Each step on paper can be checked. A step done only in your head is easy to slip on.</p></div></details><p class=\"lesson-lead\"><strong>20 minutes.</strong> Earn coins with exam questions on every topic, then build. Stop when your teacher says the test is open.</p><div id=\"y9t1b-game\"></div>",
+   "embedQuery": "set=y9-term1b-revision&goal=3"
+  },
+  {
+   "id": "how-it-works",
+   "label": "How the Test Works",
+   "content": "<h2 class=\"lesson-h2\">How the Test Works</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">A question asks how many comparisons a search makes. How can you check your answer?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Write down each item the search checks, in order, then count them.</p></div></details><p class=\"lesson-lead\"><strong>3 minutes.</strong> </p><ul class=\"lesson-facts\"><li>You have <strong>30 minutes</strong> from when you press <strong>Start</strong>.</li><li>Your answers <strong>save as you type</strong>.</li><li>During the test you <strong>cannot open the rest of the website</strong>.</li><li>The notepad works, but it starts <strong>empty</strong>. Use it to trace the programs.</li><li>Press <strong>Hand in</strong> when you finish. When time runs out, it hands in for you.</li></ul>"
+  },
+  {
+   "id": "test",
+   "label": "The Test",
+   "type": "app-link",
+   "appId": "tests",
+   "buttonId": "y9t1b-open-test",
+   "content": "<h2 class=\"lesson-h2\">The Test</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">You finish early. What should you do?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Trace every program again. Check each answer one line at a time.</p></div></details><p class=\"lesson-lead\"><strong>30 minutes.</strong> Wait until your teacher says the test is open. Then press the button, and press Start.</p><p><button type=\"button\" class=\"donow-btn\" id=\"y9t1b-open-test\">Open the test</button></p>"
+  }
+ ],
+ "validators": {},
+ "pseudocodeValidators": {}
+}
