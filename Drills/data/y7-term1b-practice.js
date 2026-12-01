@@ -4,12 +4,12 @@
 // the program in Python (Skulpt) when the builder runs.
 DrillData.register("y7-term1b-practice", {
   title: "Year 7, Term 1b Test Practice",
-  subtitle: "Variables, data types, input and output, flowcharts and project plans",
+  subtitle: "Variables, data types, input and output, programs and project plans",
   categories: [
     ["t7b-var", "Variables and Data Types"],
     ["t7b-io", "Input and Output"],
     ["t7b-prog", "Programs Using Data Types"],
-    ["t7b-plan", "Algorithms and Project Plans"]
+    ["t7b-plan", "Project Plans"]
   ],
   cards: (function () {
   var NAMES = ["Mia", "Tom", "Ana", "Ben", "Lily", "Sam", "Nok", "Kai"];
@@ -224,7 +224,7 @@ DrillData.register("y7-term1b-practice", {
     card("t7b-trace", "t7b-var", traceGen), card("t7b-join", "t7b-var", joinGen), card("t7b-div", "t7b-var", divGen), card("t7b-copy", "t7b-var", copyGen), card("t7b-type", "t7b-var", typeGen),
     card("t7b-join-in", "t7b-io", joinInGen), card("t7b-int", "t7b-io", intGen), card("t7b-float", "t7b-io", floatGen), card("t7b-err", "t7b-io", errGen), card("t7b-comma", "t7b-io", commaGen), card("t7b-which", "t7b-io", whichGen),
     card("t7b-zero", "t7b-prog", zeroGen), card("t7b-case", "t7b-prog", caseGen), card("t7b-typo", "t7b-prog", typoGen), card("t7b-line", "t7b-prog", lineGen),
-    card("t7b-construct", "t7b-plan", constructGen), card("t7b-flow", "t7b-plan", flowGen), card("t7b-order", "t7b-plan", orderGen), card("t7b-stage", "t7b-plan", stageGen)
+    card("t7b-order", "t7b-plan", orderGen), card("t7b-stage", "t7b-plan", stageGen)
   ];
 
   })()

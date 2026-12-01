@@ -1,6 +1,6 @@
 // Builds the Year 7 Term 1b Test: the test itself (written into the shell repo's TestBank.gs, between the y7-term1b
-// markers), the revision drill y7-term1b-practice and the lesson y7-term1b-test (20 minutes on that drill, then a link
-// to the Tests page).
+// markers), the revision drill y7-term1b-practice and the lesson y7-term1b-test (25 minutes of Data Bridge on the shell set
+// y7-term1b-test-revision, then a link to the Tests page). Flowcharts are Term 1a (James 2026-12-01): not in this test.
 //   node tools/build_y7_term1b_test.mjs [--dry]
 // Same format as tools/build_y8_term1b_test.mjs: choices are hinge questions (four options, each wrong one the answer
 // a common mistake gives), most marks are typed answers found by tracing a program, and no question gives away
@@ -94,7 +94,7 @@ const orderAccept = [ORDER, ORDER.split('').join(' '), ORDER.split('').join(',')
 
 // ---------------------------------------------------------------- the test
 const test = {
-  id: 'y7-term1b', title: 'Year 7 Term 1b Test', subtitle: 'Variables, data types, input and output, sequence and selection, project plans', year: 'year7', minutes: 30,
+  id: 'y7-term1b', title: 'Year 7 Term 1b Test', subtitle: 'Variables, data types, input and output, programs using data types, project plans', year: 'year7', minutes: 30,
   sections: [
     { title: 'Variables and Data Types', questions: [
       choice({ id: 'a1', prompt: 'A game starts with 7 lives. Lives are whole numbers, and the game adds to them later. Which line stores the 7 with the right data type?',
@@ -140,14 +140,7 @@ const test = {
         prompt: 'Write a Python program that asks the user for the number of pupils going on a trip, then the cost for one pupil (like 85.50). It prints the total cost.',
         scheme: 'One mark each:\n- both inputs turned into numbers with the right functions: int() for the number of pupils (float() also allowed) and float() for the cost\n- multiplies the two numbers and prints the answer, for example print(pupils * cost)\nModel answer:\npupils = int(input("Pupils? "))\ncost = float(input("Cost? "))\nprint(pupils * cost)' }
     ] },
-    { title: 'Algorithms and Project Plans', questions: [
-      choice({ id: 'd1', prompt: 'Which problem needs selection (a decision in the flowchart)?',
-        options: ['The sprite says Ticket, but only for ages of 12 or more.', 'The user types their age. The sprite says it back.',
-          'The sprite moves 30 steps, says Hi, then moves 30 steps again.', 'The sprite says Done every time the program runs.'],
-        answer: 'The sprite says Ticket, but only for ages of 12 or more.',
-        scheme: '"Only for ages of 12 or more": what happens depends on the age, so a decision chooses the path. Typing an age in is input, not a decision.' }),
-      { id: 'd2', type: 'short', input: 'number', marks: 1, prompt: 'Score is 50. How many steps does the sprite move in total?', svg: chart(FLOW), accept: [String(flowSteps)],
-        scheme: '50 > 50 is False, so the False path: 20 + 10 + 5 = 35. (55 takes the True path.)' },
+    { title: 'Project Plans', questions: [
       { id: 'd3', type: 'short', input: 'text', marks: 1,
         prompt: 'A team makes a game. Put its tasks in the order of the stages of a software project. Type the letters, for example ABCDE.\n' + TASKS.map((t) => t[0] + ': ' + t[1]).join('\n'),
         accept: orderAccept, placeholder: 'ABCDE', scheme: 'Decide (C), Design (E), Build (A), Test (D), Improve (B): CEADB.' },
@@ -164,12 +157,12 @@ const TOPIC = {
   a1: 'Variables', a3: 'Variables', a6: 'Variables', a2: 'Data types', a4: 'Data types', a5: 'Data types',
   b1: 'Input and output', b5: 'Input and output', b2: 'int(), float() and str()', b3: 'int(), float() and str()', b4: 'int(), float() and str()', b6: 'int(), float() and str()',
   c1: 'Choosing data types', c5: 'Choosing data types', c4: 'Choosing data types', c2: 'Names must match', c3: 'Names must match',
-  d1: 'Sequence and selection', d2: 'Sequence and selection', d3: 'Project plans', d4: 'Project plans', d5: 'Project plans'
+  d3: 'Project plans', d4: 'Project plans', d5: 'Project plans'
 };
 qs.forEach((q) => { assert(TOPIC[q.id], 'topic for ' + q.id); q.topic = TOPIC[q.id]; });
 test.topicDrills = {
   'Variables': 'y7-2-1-variables', 'Data types': 'y7-2-1-variables', 'Input and output': 'y7-2-2-input-output', 'int(), float() and str()': 'y7-2-2-input-output',
-  'Choosing data types': 'y7-2-3-programs', 'Names must match': 'y7-2-3-programs', 'Sequence and selection': 'y7-3-1-constructs', 'Project plans': 'y7-3-2-plans',
+  'Choosing data types': 'y7-2-3-programs', 'Names must match': 'y7-2-3-programs', 'Project plans': 'y7-3-2-plans',
   '*': 'y7-term1b-practice'
 };
 assert(new Set(qs.map((q) => q.id)).size === qs.length, 'unique ids');
@@ -359,14 +352,14 @@ function practiceCards() {
     card("t7b-trace", "t7b-var", traceGen), card("t7b-join", "t7b-var", joinGen), card("t7b-div", "t7b-var", divGen), card("t7b-copy", "t7b-var", copyGen), card("t7b-type", "t7b-var", typeGen),
     card("t7b-join-in", "t7b-io", joinInGen), card("t7b-int", "t7b-io", intGen), card("t7b-float", "t7b-io", floatGen), card("t7b-err", "t7b-io", errGen), card("t7b-comma", "t7b-io", commaGen), card("t7b-which", "t7b-io", whichGen),
     card("t7b-zero", "t7b-prog", zeroGen), card("t7b-case", "t7b-prog", caseGen), card("t7b-typo", "t7b-prog", typoGen), card("t7b-line", "t7b-prog", lineGen),
-    card("t7b-construct", "t7b-plan", constructGen), card("t7b-flow", "t7b-plan", flowGen), card("t7b-order", "t7b-plan", orderGen), card("t7b-stage", "t7b-plan", stageGen)
+    card("t7b-order", "t7b-plan", orderGen), card("t7b-stage", "t7b-plan", stageGen)
   ];
 }
 
 await writeDrill({ id: 'y7-term1b-practice', builder: 'build_y7_term1b_test.mjs',
   about: 'Year 7, Term 1b Test Practice: 20 minutes of revision before the Term 1b Test (TestBank.gs y7-term1b). One card kind for every kind of test question, never the test\'s own values.',
-  title: 'Year 7, Term 1b Test Practice', subtitle: 'Variables, data types, input and output, flowcharts and project plans',
-  categories: [['t7b-var', 'Variables and Data Types'], ['t7b-io', 'Input and Output'], ['t7b-prog', 'Programs Using Data Types'], ['t7b-plan', 'Algorithms and Project Plans']],
+  title: 'Year 7, Term 1b Test Practice', subtitle: 'Variables, data types, input and output, programs and project plans',
+  categories: [['t7b-var', 'Variables and Data Types'], ['t7b-io', 'Input and Output'], ['t7b-prog', 'Programs Using Data Types'], ['t7b-plan', 'Project Plans']],
   cards: practiceCards });
 
 // ---------------------------------------------------------------- write the test into TestBank.gs
@@ -391,13 +384,21 @@ const LID = 'y7-term1b-test';
 const steps = [
   { id: 'title', label: 'Term 1b Test',
     content: '<div class="lesson-title-slide"><p class="lesson-title-kicker">Text-based Programming</p><h2 class="lesson-h2">Term 1b Test</h2><p>Year 7</p></div>' +
-      facts(['<strong>First:</strong> 20 minutes of revision practice.', '<strong>Then:</strong> a 30-minute test on this website.',
-        '<strong>Topics:</strong> variables and data types, input and output, programs using data types, sequence and selection, project plans.']) +
-      tps('Which topic do you find hardest?', 'Practise that topic most in the next 20 minutes.') },
-  { id: 'revision', label: 'Revision Practice', type: 'embedded-app', appId: 'drill-y7-term1b-practice', embedContainerId: 'y7t1b-revision',
-    content: '<h2 class="lesson-h2">Revision Practice</h2>' +
+      facts(['<strong>First:</strong> 25 minutes of revision with Data Bridge.', '<strong>Then:</strong> a 30-minute test on this website.',
+        '<strong>Topics:</strong> variables and data types, input and output, programs using data types, project plans.']) +
+      tps('Which topic do you find hardest?', 'Practise that topic most in the next 25 minutes.') },
+  { id: 'how-to-play', label: 'Data Bridge: Use Your Notes',
+    content: '<h2 class="lesson-h2">Data Bridge: Use Your Notes</h2>' +
+      tps('Why answer from your notes, and not from memory alone?', 'Checking your notes while you answer fixes a gap before the test.') +
+      '<ol class="lesson-facts" style="font-size:22px;line-height:1.6">' +
+      '<li><strong>Open your notes</strong> with the pen icon at the top.</li>' +
+      '<li><strong>Answer the questions</strong> on variables, data types, input and output, and project plans to earn coins, then build a bridge to get the truck across.</li>' +
+      '<li><strong>If the bridge breaks</strong>, answer new questions to earn coins, then try the same level again.</li></ol>' },
+  { id: 'game', label: 'Play: Data Bridge', type: 'embedded-app', appId: 'bridge-builder', embedContainerId: 'y7t1b-game',
+    content: '<h2 class="lesson-h2">Play: Data Bridge</h2>' +
       tps('A line changes a variable. Which value does the next line use?', 'The new value. Lines run in order, top to bottom.') +
-      '<p class="lesson-lead">20 minutes. Practise every topic. Trace each program one line at a time.</p><div id="y7t1b-revision"></div>' },
+      '<p class="lesson-lead"><strong>25 minutes.</strong> One question on every skill in the test. Trace each program one line at a time. Stop when your teacher says the test is open.</p><div id="y7t1b-game"></div>',
+    embedQuery: 'set=y7-term1b-test-revision&goal=3' },
   { id: 'how-it-works', label: 'How the Test Works',
     content: '<h2 class="lesson-h2">How the Test Works</h2>' +
       tps('A program has four lines. How can you check what it prints?', 'Write down what each variable holds after every line. Then read the print line.') +

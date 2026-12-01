@@ -3065,6 +3065,238 @@
    ]
   },
   {
+   "setId": "y7-term1b-extra",
+   "title": "Input, Output and Project Plans",
+   "year": "Year 7",
+   "unit": "Unit 2 Text-based Programming",
+   "questions": [
+    {
+     "qid": "y7x-copy",
+     "text": "a = 6\nb = 2\na = b\nb = a\nprint(a * b)\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "a = 6",
+        "b = 2",
+        "a = b",
+        "b = a",
+        "print(a * b)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "State the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7x-join-in",
+     "text": "a = input(\"Number? \")\nb = input(\"Number? \")\nprint(a + b)\nThe user enters 2, then 7.\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "a = input(\"Number? \")",
+        "b = input(\"Number? \")",
+        "print(a + b)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user enters 2, then 7.\nState the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7x-int-in",
+     "text": "laps = int(input(\"Laps? \"))\nlaps = laps * 3\nprint(laps + 1)\nThe user enters 5.\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "laps = int(input(\"Laps? \"))",
+        "laps = laps * 3",
+        "print(laps + 1)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user enters 5.\nState the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7x-float-in",
+     "text": "cost = float(input(\"Cost? \"))\nprint(cost * 2)\nThe user enters 3.5.\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "cost = float(input(\"Cost? \"))",
+        "print(cost * 2)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user enters 3.5.\nState the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7x-err-in",
+     "text": "score = input(\"Score? \")\nprint(score + 5)\nThe user enters 4.\nDescribe what happens when this program is run. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "score = input(\"Score? \")",
+        "print(score + 5)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user enters 4.\nDescribe what happens when this program is run. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7x-comma",
+     "text": "name = input(\"Name? \")\nbooks = int(input(\"Books? \"))\nprint(name, \"read\", books + 2, \"books\")\nThe user enters Ploy, then 4.\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "name = input(\"Name? \")",
+        "books = int(input(\"Books? \"))",
+        "print(name, \"read\", books + 2, \"books\")"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user enters Ploy, then 4.\nState the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7x-which",
+     "text": "A program asks for the price of a drink, like 12.50. It adds the prices together.\nTick (✓) one box to identify what should go round input().\nA int()\nB float()\nC str()\nD nothing\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A program asks for the price of a drink, like 12.50. It adds the prices together.\nTick (✓) one box to identify what should go round input()."
+      },
+      {
+       "type": "options",
+       "items": [
+        "int()",
+        "float()",
+        "str()",
+        "nothing"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7x-line",
+     "text": "1  team = input(\"Team? \")\n2  goals = int(input(\"Goals? \"))\n3  print(goals * 2)\n4  print(\"Goals: \" + goals)\n5  print(\"Team \" + team)\nThe user enters Reds, then 3. The program stops with an error.\nState the line number where it stops. [1]\nLine number ........",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "numbered": true,
+       "lines": [
+        "team = input(\"Team? \")",
+        "goals = int(input(\"Goals? \"))",
+        "print(goals * 2)",
+        "print(\"Goals: \" + goals)",
+        "print(\"Team \" + team)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user enters Reds, then 3. The program stops with an error.\nState the line number where it stops. [1]"
+      },
+      {
+       "type": "line",
+       "label": "Line number"
+      }
+     ]
+    },
+    {
+     "qid": "y7x-write",
+     "text": "Write a Python program that asks the user for the number of tickets, then the price of one ticket (like 12.50). It prints the total price. [2]",
+     "marks": 2
+    },
+    {
+     "qid": "y7x-order",
+     "text": "A team makes a quiz app. Put its tasks in the order of the stages of a software project.\nA: Add a high score table after people use the app.\nB: Type the Python code.\nC: Draw the flowchart for the app.\nD: Write down what the app must do.\nE: Try the app with different answers to find mistakes.\nOrder of the letters ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A team makes a quiz app. Put its tasks in the order of the stages of a software project.\nA: Add a high score table after people use the app.\nB: Type the Python code.\nC: Draw the flowchart for the app.\nD: Write down what the app must do.\nE: Try the app with different answers to find mistakes."
+      },
+      {
+       "type": "line",
+       "label": "Order of the letters"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7x-stage",
+     "text": "A pupil writes down everything a new app must do before anyone starts on it.\nTick (✓) one box to identify the stage of the project.\nA Decide\nB Design\nC Build\nD Test\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A pupil writes down everything a new app must do before anyone starts on it.\nTick (✓) one box to identify the stage of the project."
+      },
+      {
+       "type": "options",
+       "items": [
+        "Decide",
+        "Design",
+        "Build",
+        "Test"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7x-plan-why",
+     "text": "Give two reasons why a team writes a project plan before it starts a project. [2]",
+     "marks": 2
+    }
+   ]
+  },
+  {
    "setId": "y10-instruction-sets",
    "title": "Instruction Sets",
    "year": "Year 10",
@@ -13338,6 +13570,37 @@
     "y7t-own-casewhy",
     "y7t-own-typo",
     "y7t-own-typowhy"
+   ]
+  },
+  {
+   "setId": "y7-term1b-test-revision",
+   "title": "Year 7 Term 1b Test Revision",
+   "year": "Year 7",
+   "unit": "Unit 2 Text-based Programming",
+   "questions": [],
+   "qids": [
+    "y7t-own-int",
+    "y7t-own-real",
+    "y7t-own-str",
+    "y7t-own-phone",
+    "y7t-own-times",
+    "y7t-own-type",
+    "y7t-own-div",
+    "y7t-own-join",
+    "y7t-own-case",
+    "y7t-own-typo",
+    "y7x-copy",
+    "y7x-join-in",
+    "y7x-int-in",
+    "y7x-float-in",
+    "y7x-err-in",
+    "y7x-comma",
+    "y7x-which",
+    "y7x-line",
+    "y7x-write",
+    "y7x-order",
+    "y7x-stage",
+    "y7x-plan-why"
    ]
   },
   {
