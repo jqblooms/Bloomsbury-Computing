@@ -8,21 +8,24 @@
 <style>
   :root {
     --bg: #f3f6f8; --card: #ffffff; --ink: #1d2a33; --muted: #5b6b76; --line: #d8e0e5;
-    --accent: #1f6f8b; --accent-ink: #ffffff; --accent-soft: #e3f0f5;
+    --accent: #1f6f8b; --accent-ink: #ffffff; --accent-soft: #e3f0f5; --taken: #eceff1;
+    --ok: #2f7d4f; --ok-soft: #e5f4ea; --bad: #a33b2f; --bad-soft: #fbe9e6;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #121a20; --card: #1b252c; --ink: #e6edf1; --muted: #9fb0bb; --line: #2c3a43;
-      --accent: #4fa6c4; --accent-ink: #0d1a20; --accent-soft: #1d3540;
+      --accent: #4fa6c4; --accent-ink: #0d1a20; --accent-soft: #1d3540; --taken: #243039;
+      --ok: #7fd1a0; --ok-soft: #1c3527; --bad: #f09a8e; --bad-soft: #3d2320;
     }
   }
   :root[data-theme="dark"] {
     --bg: #121a20; --card: #1b252c; --ink: #e6edf1; --muted: #9fb0bb; --line: #2c3a43;
-    --accent: #4fa6c4; --accent-ink: #0d1a20; --accent-soft: #1d3540;
+    --accent: #4fa6c4; --accent-ink: #0d1a20; --accent-soft: #1d3540; --taken: #243039;
+    --ok: #7fd1a0; --ok-soft: #1c3527; --bad: #f09a8e; --bad-soft: #3d2320;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding-inline: 16px; }
-  main { max-width: 680px; margin: 0 auto; padding-block: 40px 56px; display: grid; gap: 20px; }
+  main { max-width: 680px; margin: 0 auto; padding-block: 36px 56px; display: grid; gap: 18px; }
   .eyebrow { margin: 0; color: var(--accent); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
   h1 { margin: 4px 0 8px; font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.15; text-wrap: balance; }
   .lead { margin: 0; color: var(--muted); font-size: 1.05rem; }
@@ -31,12 +34,24 @@
   .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0; }
   .facts dt { color: var(--muted); }
   .facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-  ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
-  .note { background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; margin: 14px 0 0; }
-  .book { display: inline-block; text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 24px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); }
-  .book:focus-visible { outline: 3px solid #f0b429; outline-offset: 3px; }
-  .cta { display: grid; gap: 8px; justify-items: start; }
-  .small { color: var(--muted); font-size: 0.92rem; margin: 0; }
+  .agree { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; margin-top: 14px; cursor: pointer; }
+  .agree input { margin-top: 4px; width: 20px; height: 20px; flex: none; }
+  .fields { display: grid; gap: 14px; }
+  label.field { display: grid; gap: 4px; font-weight: 600; }
+  label.field input { font: inherit; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 6px; }
+  .slot { font: inherit; font-variant-numeric: tabular-nums; padding: 11px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
+  .slot[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .slot:disabled { background: var(--taken); color: var(--muted); cursor: not-allowed; text-decoration: line-through; }
+  .small { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
+  button.primary { font: inherit; font-weight: 700; padding: 13px 22px; border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  button.primary:disabled { opacity: 0.55; cursor: wait; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+  .msg { border-radius: 8px; padding: 12px 14px; margin: 0; }
+  .msg.bad { background: var(--bad-soft); color: var(--bad); }
+  .done h2 { color: var(--ok); }
+  .big { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0 0 6px; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -47,7 +62,7 @@
     <p class="lead">Book a short meeting with the Computing teacher to talk about your child's progress in Computing.</p>
   </header>
 
-  <section class="card">
+  <section class="card" id="intro">
     <h2>Meeting details</h2>
     <dl class="facts">
       <dt>Date</dt><dd>Thursday 3 December 2026</dd>
@@ -55,23 +70,104 @@
       <dt>Length</dt><dd>10 minutes</dd>
       <dt>For</dt><dd>Parents of Year 6 students</dd>
     </dl>
+    <label class="agree" for="agree">
+      <input type="checkbox" id="agree">
+      <span>I understand that I may book <strong>one meeting for each child</strong>.</span>
+    </label>
   </section>
 
-  <section class="card">
-    <h2>How to book</h2>
-    <ol>
-      <li>Press <strong>Book a meeting</strong> below.</li>
-      <li>Read the note and tick the box.</li>
-      <li>Type your email address, your name and your child's name.</li>
-      <li>Choose a free time and press <strong>Book this meeting</strong>.</li>
-    </ol>
-    <p class="note">You may book <strong>one meeting for each child</strong>. Please use the email address the school has for you. You do not need to sign in.</p>
+  <section class="card" id="booking" hidden>
+    <h2>Book a meeting</h2>
+    <div class="fields">
+      <label class="field" for="email">Your email address
+        <input type="email" id="email" autocomplete="email" placeholder="The email the school has for you">
+      </label>
+      <label class="field" for="parent">Your name
+        <input type="text" id="parent" autocomplete="name">
+      </label>
+      <label class="field" for="child">Your child's name
+        <input type="text" id="child" autocomplete="off">
+      </label>
+      <div>
+        <strong>Choose a time</strong>
+        <div class="slots" id="slots" role="group" aria-label="Meeting times"><span class="small">Loading times...</span></div>
+        <p class="small">Crossed-out times are already booked.</p>
+      </div>
+      <p class="msg bad" id="error" role="alert" hidden></p>
+      <div><button type="button" class="primary" id="book">Book this meeting</button></div>
+    </div>
   </section>
 
-  <div class="cta">
-    <a class="book" href="https://script.google.com/a/macros/bloomsbury.ac.th/s/AKfycbyZzY9s9ZJHuR7lCTIx6xUS4zaxE7Zb_v4L5I8La8QVqwRgC-NwYM3sVSWXZkHOHqD7UQ/exec">Book a meeting</a>
-    <p class="small">If you need to change your meeting time, please contact the school.</p>
-  </div>
+  <section class="card done" id="done" hidden>
+    <h2>Your meeting is booked</h2>
+    <p class="big" id="done-time"></p>
+    <p id="done-detail"></p>
+    <p class="small">Please keep a note of this time. If you need to change it, please contact the school.</p>
+  </section>
 </main>
+<script>
+  var API = 'https://script.google.com/macros/s/AKfycbyZzY9s9ZJHuR7lCTIx6xUS4zaxE7Zb_v4L5I8La8QVqwRgC-NwYM3sVSWXZkHOHqD7UQ/exec';
+  var state = null, chosen = '';
+  function el(id) { return document.getElementById(id); }
+
+  function render() {
+    if (!state) return;
+    var free = state.slots.filter(function (s) { return !s.taken && !s.past; });
+    if (chosen && !free.some(function (s) { return s.time === chosen; })) chosen = '';
+    el('slots').innerHTML = state.slots.map(function (s) {
+      var off = s.taken || s.past;
+      return '<button type="button" class="slot" data-time="' + s.time + '" aria-pressed="' + (s.time === chosen) + '"' +
+        (off ? ' disabled' : '') + '>' + s.time + '</button>';
+    }).join('');
+    if (!free.length) el('slots').insertAdjacentHTML('beforeend', '<p class="small">All times are booked. Please contact the school.</p>');
+  }
+
+  function showError(t) { el('error').textContent = t; el('error').hidden = !t; }
+
+  function load() {
+    fetch(API + '?api=state', { credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (s) { state = s; render(); })
+      .catch(function () { el('slots').innerHTML = '<span class="small">Could not load the times. Please reload the page.</span>'; });
+  }
+
+  el('agree').addEventListener('change', function () {
+    el('booking').hidden = !this.checked;
+    if (this.checked) load();
+  });
+
+  el('slots').addEventListener('click', function (e) {
+    var b = e.target.closest('.slot');
+    if (!b || b.disabled) return;
+    chosen = b.getAttribute('data-time');
+    showError('');
+    render();
+  });
+
+  el('book').addEventListener('click', function () {
+    var form = { email: el('email').value, parent: el('parent').value, child: el('child').value, time: chosen, agreed: el('agree').checked };
+    if (!form.email.trim() || !form.parent.trim() || !form.child.trim()) { showError("Please fill in your email, your name and your child's name."); return; }
+    if (!chosen) { showError('Please choose a time.'); return; }
+    showError('');
+    var btn = el('book');
+    btn.disabled = true; btn.textContent = 'Booking...';
+    fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        btn.disabled = false; btn.textContent = 'Book this meeting';
+        if (r.publicState) { state = r.publicState; render(); }
+        if (!r.ok) { showError(r.message); return; }
+        el('intro').hidden = true; el('booking').hidden = true; el('done').hidden = false;
+        el('done-time').textContent = r.dateLabel + ', ' + r.time + ' to ' + r.end;
+        el('done-detail').textContent = 'Meeting about ' + r.child + '.';
+        window.scrollTo(0, 0);
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Book this meeting';
+        showError('Something went wrong. Please check your internet and try again.');
+        load();
+      });
+  });
+</script>
 </body>
 </html>
