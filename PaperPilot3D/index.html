@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Pilot 3D</title>
+<link rel="stylesheet" href="../shared/bc-theme.css?v=20260927s">
+<script>
+  // Paper Pilot 3D: the party server's Paper Pilot 3D as a single-player site game. Every script and style URL carries
+  // ?v=<bcv>. The question card uses the site Data Bridge's styles (../BridgeBuilder/style.css). three.js r170 comes from
+  // ../BridgeBuilder3D/lib/. The import map gives every module its ?v= too.
+  (function () {
+    var p = new URLSearchParams(location.search), v = encodeURIComponent(p.get('bcv') || '20261203pp3');
+    if (p.get('embed') === '1') document.documentElement.classList.add('is-embed');
+    window.PP_VERSION = decodeURIComponent(v);
+    document.write('<link rel="stylesheet" href="../BridgeBuilder/style.css?v=' + v + '">');
+    document.write('<link rel="stylesheet" href="pp3d.css?v=' + v + '">');
+    document.write('<link rel="stylesheet" href="app.css?v=' + v + '">');
+    var imports = { three: '../BridgeBuilder3D/lib/three.module.min.js?v=' + v };
+    ['main', 'bank'].forEach(function (n) { imports['./js/' + n + '.js'] = './js/' + n + '.js?v=' + v; });
+    ['scenery', 'plane', 'air', 'hud', 'shop'].forEach(function (n) { imports['./js/pp3d/' + n + '.js'] = './js/pp3d/' + n + '.js?v=' + v; });
+    document.write('<script type="importmap">' + JSON.stringify({ imports: imports }) + '<\/script>');
+  })();
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="hud"></div>
+<div id="shop" hidden></div>
+<header class="p3-top">
+  <div class="bb-brand">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12 L22 4 L14 21 L11 14 Z M11 14 L22 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>Paper Pilot 3D</span>
+  </div>
+  <div class="bb-hud" id="topHud" hidden>
+    <span class="bb-stat bb-learn-tag" id="hudMode" title="Learn mode: worked examples and AI help are free. It does not count as finishing the game." hidden>Learn mode</span>
+    <span class="bb-stat" title="Flight">Flight <b id="hudFlight">1</b></span>
+    <span class="bb-stat" title="Best distance">Best <b id="hudBest">0</b> m</span>
+    <span class="bb-stat bb-coins" title="Coins" id="hudCoinsWrap"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b id="hudCoins">0</b></span>
+    <span class="bb-stat" id="hudPendingWrap" title="Coins waiting to be banked" hidden>Waiting <b id="hudPending">0</b></span>
+  </div>
+  <span class="p3-spacer"></span>
+  <button type="button" class="bc-btn is-outline p3-btn" id="menuBtn" hidden>Topics</button>
+  <button type="button" class="bc-btn is-outline p3-btn" id="fsBtn">Full screen</button>
+</header>
+<aside class="p3-panel" id="panel" aria-label="Question" hidden><div id="screen"></div></aside>
+<div id="pp3dHint" hidden></div>
+<div class="p3-loading" id="loading">Loading Paper Pilot 3D...</div>
+<script>
+  (function () {
+    var v = encodeURIComponent(window.PP_VERSION);
+    var files = ['core/data.js', 'core/world.js', 'core/physics.js', 'core/missions.js', 'core/audio.js',
+      '../shared/bc-clicker.js', '../shared/exam-game-client.js', '../shared/answer-box.js', '../shared/exam-question.js', '../shared/exam-help.js'];
+    files.forEach(function (f) { document.write('<script src="' + f + '?v=' + v + '"><' + '/script>'); });
+  })();
+</script>
+<script type="module">
+  import('./js/main.js').catch(function (e) {
+    var m = document.getElementById('loading');
+    if (m) m.textContent = 'This computer could not start the 3D game.';
+    console.error(e);
+  });
+</script>
+<script>
+  if (window.parent !== window) { try { window.parent.postMessage({ type: 'TT_CONTENT_HEIGHT', height: 640 }, '*'); } catch (e) {} }
+</script>
+</body>
+</html>
