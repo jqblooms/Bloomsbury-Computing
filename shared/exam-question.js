@@ -90,7 +90,7 @@
     '.eq-in:focus{background:var(--brand-soft,var(--surface-2));box-shadow:inset 0 0 0 2px var(--brand,var(--ink))}' +
     '.eq-in[readonly]{cursor:default}' +
     '.eq-table td .eq-in{min-width:7em;text-align:left;padding:7px 14px}' +
-    '.eq-line .eq-in{display:inline-block;width:auto;min-width:12em;height:auto;min-height:0;padding:2px 6px;border-bottom:2px dotted var(--ink);text-align:left}' +
+    '.eq-line .eq-in{display:inline-block;flex:1 1 16em;width:auto;min-width:12em;height:auto;min-height:0;padding:2px 6px;border-bottom:2px dotted var(--ink);text-align:left}' +
     '.eq-line .eq-in.is-mono{min-width:16em;font-family:var(--font-mono,monospace);font-weight:600;letter-spacing:.04em}' +
     '.eq-expr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:100%;font:600 17px/1.3 var(--font-body,sans-serif);color:var(--ink)}' +
     '.eq-expr code{display:inline-block;max-width:100%;overflow-x:auto;padding:8px 16px;border:2px solid var(--ink);border-radius:4px;' +
@@ -211,7 +211,7 @@
             var isIn = ia && blank(c);
             var cls = (blank(c) ? 'is-blank' : '') + (isIn ? ' is-in' : '') + (hl[ri + ',' + ci] ? ' is-hl' : '');
             return '<td' + (cls ? ' class="' + cls.trim() + '"' : '') + '>' +
-              (isIn ? cellIn(ia, 'r' + ri + 'c' + ci, 40, (b.head && b.head[ci] ? b.head[ci] + ', ' : '') + 'row ' + (ri + 1)) : blank(c) ? '' : esc(c)) + '</td>';
+              (isIn ? cellIn(ia, 'r' + ri + 'c' + ci, 200, (b.head && b.head[ci] ? b.head[ci] + ', ' : '') + 'row ' + (ri + 1)) : blank(c) ? '' : esc(c)) + '</td>';
           }).join('') + '</tr>';
         }).join('') + '</tbody></table></div>';
     },
@@ -288,7 +288,7 @@
     // { type: 'line', label: 'Logic gate' }: one answer line, "Logic gate ........" on the paper.
     line: function (b, ia) {
       return '<div class="eq-line"><span>' + esc(b.label || '') + '</span>' +
-        (ia ? cellIn(ia, 'v', 60, b.label || 'Answer', null, b.mono) : '<span class="eq-line-dots"></span>') + '</div>';
+        (ia ? cellIn(ia, 'v', 300, b.label || 'Answer', null, b.mono) : '<span class="eq-line-dots"></span>') + '</div>';
     },
     // { type: 'expr', text: '- * 3 4 5', label?: 'Prefix' }: one expression, large and monospace.
     expr: function (b) {
