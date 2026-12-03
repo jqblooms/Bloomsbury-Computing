@@ -143,7 +143,7 @@
   // sets and texts at once, so a round needs no server call. The student's history comes ONCE per set from the server
   // ('history'), with a copy kept in localStorage per set as the fallback; each submit result updates it. The pick
   // follows the server's rules (examGameNext_ in ExamGame.gs): no repeats until the pool is used up, then weakest first.
-  var QFILE_G = '90b554c5';
+  var QFILE_G = '1e29a304';
   var base = (function () {
     var s = document.currentScript && document.currentScript.src;
     return s ? s.replace(/[^\/]*$/, '') : '../shared/';
@@ -212,7 +212,8 @@
     };
     var unseen = pool.filter(function (q) { return !h.seen[q.qid]; });
     var everSeen = pool.every(function (q) { return h.score[q.qid] != null || h.tries[q.qid]; });
-    var picked = (everSeen ? weakFirst(unseen) : shuffle(unseen)).slice(0, count);
+    // An ordered set (the Year 11 Paths) teaches step by step: its unseen questions always come in the set's order.
+    var picked = (set.ordered ? unseen : everSeen ? weakFirst(unseen) : shuffle(unseen)).slice(0, count);
     if (picked.length < count) {
       h.seen = {};
       var ids = picked.map(function (q) { return q.qid; });

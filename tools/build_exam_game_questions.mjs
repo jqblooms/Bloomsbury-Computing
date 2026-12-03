@@ -36,7 +36,9 @@ const sets = listed.map(({ setId }) => all[setId].combine ? {
   year: String(all[setId].year || ''),
   unit: String(all[setId].unit || ''),
   questions: [],
-  qids: all[setId].questions.map((q) => String(q.qid))
+  qids: all[setId].questions.map((q) => String(q.qid)),
+  // ordered: unseen questions come in the qids order (the Year 11 Paths); only written when true.
+  ...(all[setId].ordered === true ? { ordered: true } : {})
 } : {
   setId,
   title: String(all[setId].title),
@@ -125,7 +127,7 @@ const qids = new Set();
 const YEAR_OK = /^(Year (6|7|8|9|10|11)|Competition)$/;
 const realSets = sets.filter((s) => !s.qids);
 for (const s of sets.filter((x) => x.qids)) {
-  if (Object.keys(s).join() !== 'setId,title,year,unit,questions,qids' || s.questions.length) fail(s.setId + ' combined set fields');
+  if (!/^setId,title,year,unit,questions,qids(,ordered)?$/.test(Object.keys(s).join()) || s.questions.length) fail(s.setId + ' combined set fields');
   if (!YEAR_OK.test(s.year) || !s.unit) fail(s.setId + ' needs year and unit');
   if (!s.qids.length) fail(s.setId + ' has no questions');
   for (const qid of s.qids) if (!realSets.some((r) => r.questions.some((q) => q.qid === qid))) fail(s.setId + ' lists ' + qid + ', which no set has');

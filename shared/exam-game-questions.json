@@ -11213,6 +11213,30 @@
      ]
     },
     {
+     "qid": "ns-24j11-2a",
+     "text": "Cambridge IGCSE 0478/11, June 2024, Question 2(a)\nHypertext markup language (HTML) colour codes can be represented as hexadecimal.\nTick (✓) one box to show which statement about the hexadecimal number system is incorrect.\nA It uses the values 0 to 9 and A to F.\nB It can be used as a shorter representation of binary.\nC It is a base 10 system.\nD It can be used to represent error codes.\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Cambridge IGCSE 0478/11, June 2024, Question 2(a)\nHypertext markup language (HTML) colour codes can be represented as hexadecimal.\nTick (✓) one box to show which statement about the hexadecimal number system is incorrect."
+      },
+      {
+       "type": "options",
+       "items": [
+        "It uses the values 0 to 9 and A to F.",
+        "It can be used as a shorter representation of binary.",
+        "It is a base 10 system.",
+        "It can be used to represent error codes."
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
      "qid": "ns-23j11-1b",
      "text": "Cambridge IGCSE 0478/11, June 2023, Question 1(b)\nBinary is a number system used by computers.\nDenary numbers are converted to binary numbers to be processed by a computer.\nConvert these three denary numbers to 8-bit binary numbers.\n50 ........\n102 ........\n221 ........\n[3]\nWorking space",
      "marks": 3,
@@ -13865,6 +13889,7 @@
     "ns-25j12-1d",
     "ns-24j13-3c",
     "ns-24j13-3d",
+    "ns-24j11-2a",
     "ns-23j11-1b",
     "ns-23n13-2b",
     "ns-23n13-2c",
@@ -13976,6 +14001,95 @@
     "y11g-own-rows",
     "y11g-own-expr"
    ]
+  },
+  {
+   "setId": "y11-path-1",
+   "title": "Path 1: Number Foundations",
+   "year": "Year 11",
+   "unit": "1 Data Representation",
+   "questions": [],
+   "qids": [
+    "ns-24j12-3a",
+    "ov-own-largest",
+    "ns-23j13-1a",
+    "ns-24n11-3ci",
+    "ns-25j12-1c",
+    "ns-24n11-3cii",
+    "ns-23j13-1b",
+    "ns-25j12-1d",
+    "ns-24j11-2a",
+    "ns-24m12-8aii",
+    "ls-own-sensor",
+    "ls-24j11-3a",
+    "ls-own-register",
+    "ls-25j13-1ciii",
+    "y11g-own-not1",
+    "y11g-own-and01",
+    "y11g-own-or01",
+    "y11g-own-tables",
+    "tc-24n12-3e",
+    "tc-24m12-8bii"
+   ],
+   "ordered": true
+  },
+  {
+   "setId": "y11-path-2",
+   "title": "Path 2: Hex and Negative Numbers",
+   "year": "Year 11",
+   "unit": "1 Data Representation",
+   "questions": [],
+   "qids": [
+    "ns-24j12-3a",
+    "ns-24n11-3cii",
+    "ns-23j13-1b",
+    "ns-25j13-1cii",
+    "ns-25j12-1d",
+    "ns-24m12-8ai",
+    "ns-23n13-2c",
+    "ns-24j11-2a",
+    "ns-23j12-2c",
+    "tc-24n12-3e",
+    "tc-26j12-1ciii",
+    "tc-own-lift",
+    "tc-24j12-3d",
+    "tc-own-freezer",
+    "tc-25j12-1g",
+    "tc-23n12-2d",
+    "tc-23j11-1c",
+    "tc-24j13-3e",
+    "y11g-own-expr",
+    "y11g-24n23-8"
+   ],
+   "ordered": true
+  },
+  {
+   "setId": "y11-path-3",
+   "title": "Path 3: Exam Polish",
+   "year": "Year 11",
+   "unit": "1 Data Representation",
+   "questions": [],
+   "qids": [
+    "ov-own-largest",
+    "tc-24n12-3e",
+    "ns-24j11-2a",
+    "add-23n13-2e",
+    "add-24n11-3d",
+    "add-own-10",
+    "ov-23j13-1d",
+    "ov-26j11-3f",
+    "ov-own-keeps",
+    "ov-25j12-1f",
+    "tc-23n12-2d",
+    "tc-own-weather",
+    "tc-24n13-1e",
+    "tc-25j13-1d",
+    "ls-25n12-2b",
+    "ls-own-score",
+    "ns-23j12-2d",
+    "ns-25j11-2ci",
+    "y11g-24n23-8"
+   ],
+   "ordered": true
   }
  ]
 }
