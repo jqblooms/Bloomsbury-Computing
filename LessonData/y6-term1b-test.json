@@ -1,0 +1,40 @@
+{
+ "id": "y6-term1b-test",
+ "label": "Term 1b Test",
+ "steps": [
+  {
+   "id": "title",
+   "label": "Term 1b Test",
+   "content": "<div class=\"lesson-title-slide\"><p class=\"lesson-title-kicker\">6.3 Computer Networks</p><h2 class=\"lesson-h2\">Term 1b Test</h2><p>Year 6</p></div><ul class=\"lesson-facts\"><li><strong>First:</strong> 25 minutes of revision with Data Bridge 3D.</li><li><strong>Then:</strong> a 30-minute test on this website.</li><li><strong>Topics:</strong> networks and switches, routers and packets, addresses and the web, searching the web.</li></ul><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">Which topic do you find hardest?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Practise that topic most in the next 25 minutes.</p></div></details>"
+  },
+  {
+   "id": "how-to-play",
+   "label": "Data Bridge 3D: Learn Mode",
+   "content": "<h2 class=\"lesson-h2\">Data Bridge 3D: Learn Mode</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">Why use Learn mode today, and not Play?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Learn mode shows a worked example and gives free help, so you fix a gap before the test.</p></div></details><ol class=\"lesson-facts\" style=\"font-size:21px;line-height:1.55\"><li>On the start screen, press <strong>Learn mode</strong>.</li><li><strong>Answer the question</strong> in the side panel. Right answers earn coins. Stuck? Press <strong>See a worked example</strong>.</li><li><strong>Walk</strong> with W A S D. Press <strong>B</strong> to build the bridge with your coins. Press <strong>E</strong> to use things.</li><li><strong>Ride the cart</strong> across. When the light is <strong>RED</strong>, hold <strong>Space</strong> to stay in the cart.</li><li><strong>Open your notes</strong> with the pen icon at the top, and check them when you are not sure.</li></ol>"
+  },
+  {
+   "id": "game",
+   "label": "Play: Data Bridge 3D",
+   "type": "embedded-app",
+   "appId": "bridge-builder-3d",
+   "embedContainerId": "y6t1b-game",
+   "content": "<h2 class=\"lesson-h2\">Play: Data Bridge 3D</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">Why read the whole question before you answer, even when you want to build?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>A quick wrong answer earns fewer coins. Reading it all first earns more.</p></div></details><p class=\"lesson-lead\"><strong>25 minutes.</strong> One question on every skill in the test. Press Learn mode first. Stop when your teacher says the test is open.</p><div id=\"y6t1b-game\"></div>",
+   "embedQuery": "set=y6-term1b-test-revision&goal=3"
+  },
+  {
+   "id": "how-it-works",
+   "label": "How the Test Works",
+   "content": "<h2 class=\"lesson-h2\">How the Test Works</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">A question shows a table or a list. What should you do before you answer?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Read every row of it. The answer comes from what is in the table, so check each line.</p></div></details><ul class=\"lesson-facts\"><li>You have <strong>30 minutes</strong> from when you press <strong>Start</strong>.</li><li>Your answers <strong>save as you type</strong>.</li><li>During the test you <strong>cannot open the rest of the website</strong>.</li><li>The notepad works, but it starts <strong>empty</strong>.</li><li>Press <strong>Hand in</strong> when you finish. When time runs out, it hands in for you.</li></ul>"
+  },
+  {
+   "id": "test",
+   "label": "The Test",
+   "type": "app-link",
+   "appId": "tests",
+   "buttonId": "y6t1b-open-test",
+   "content": "<h2 class=\"lesson-h2\">The Test</h2><details class=\"lesson-tps\"><summary><span class=\"lesson-tps-steps\">Think <b>&rarr;</b> Pair <b>&rarr;</b> Share</span><span class=\"lesson-tps-q\">You finish early. What should you do?</span><span class=\"lesson-tps-reveal\">Show the answer</span></summary><div class=\"lesson-tps-a\"><p>Read every question again. Check each answer against the table or list in the question.</p></div></details><p class=\"lesson-lead\">30 minutes. Wait until your teacher says the test is open. Then press the button, and press Start.</p><p><button type=\"button\" class=\"donow-btn\" id=\"y6t1b-open-test\">Open the test</button></p>"
+  }
+ ],
+ "validators": {},
+ "pseudocodeValidators": {}
+}
