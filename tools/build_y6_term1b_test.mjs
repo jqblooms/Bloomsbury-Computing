@@ -91,8 +91,8 @@ const test = {
         accept: ['The cat sleeps on Monday'], placeholder: 'The message',
         scheme: 'Sort the packets by their numbers: 1 The, 2 cat, 3 sleeps, 4 on, 5 Monday. (The order they arrive in is mixed up.)' },
       { id: 'b4', type: 'short', input: 'list', marks: 1,
-        prompt: 'A photo is split into packets numbered 1 to 9. These packets arrive, in this order: 6, 1, 9, 3, 2, 8, 5. Which two packets are missing?',
-        accept: ['4, 7', '7, 4'], placeholder: 'Two numbers', scheme: '4 and 7: sort the numbers, then find the gaps.' },
+        prompt: 'A photo is split into packets numbered 1 to 9. These packets arrive, in this order: 6, 1, 9, 4, 2, 7, 5. Which two packets are missing?',
+        accept: ['3, 8', '8, 3'], placeholder: 'Two numbers', scheme: '3 and 8: sort the numbers, then find the gaps.' },
       { id: 'b5', type: 'short', input: 'text', marks: 1,
         prompt: 'Ana sends Ben a photo in packets. The Home router is joined to Router B and to Router C. Both are joined to the School router. Router B stops working. Which router do the packets go through instead?',
         code: ROUTES, accept: ['Router C', 'C', 'router c.', 'through Router C', 'Router C instead', 'the Router C'], placeholder: 'The router',
@@ -196,9 +196,16 @@ assert(!/\bURL\b|\bLAN\b|\bWAN\b|\bDNS\b|\bhub\b|\bmodem\b|\bmario\b/i.test(test
   ids.forEach((id, i) => {
     const q = qs.find((x) => x.id === id), twin = rev.questions[i];
     if (q.type === 'long' || id === 'c2') return; // c2 accepts any free address; its twin's table and taken addresses differ
-    const mine = norm(q.type === 'choice' ? q.answer : q.accept[0]);
-    const theirs = norm(String(twin.model).replace(/^option [a-d]:\s*/i, '').split('\n').map((l) => l.replace(/^[^:]*:\s*/, '')).join(' '));
-    assert(mine !== theirs && !(mine.length > 3 && theirs.includes(mine)) && !(q.type !== 'choice' && theirs.length > 3 && mine.includes(theirs)), id + ' has the same answer as ' + twin.qid + ': ' + mine + ' / ' + theirs);
+    // canonical answer: no "Label:" or "Option B:" prefix, "and" the same as a comma, numbers sorted, no full stop
+    const canon = (s) => {
+      const t = norm(String(s).replace(/^\s*(option [a-d]|[a-z][a-z ]{0,30}):\s*/i, '')).replace(/\band\b/g, ' ').replace(/[,\s]+/g, ' ').replace(/\.$/, '').trim();
+      return /^[\d ]+$/.test(t) ? t.split(' ').map(Number).sort((x, y) => x - y).join(' ') : t;
+    };
+    const mineAll = (q.type === 'choice' ? [q.answer] : q.accept).map(canon);
+    const lines = String(twin.model).split('\n').filter((l) => l.trim());
+    const theirsAll = lines.map(canon).concat([canon(lines.map((l) => l.replace(/^[^:]*:\s*/, '')).join(' '))]);
+    mineAll.forEach((mine) => theirsAll.forEach((theirs) =>
+      assert(mine !== theirs && !(mine.length > 3 && theirs.includes(mine)) && !(q.type !== 'choice' && theirs.length > 3 && mine.includes(theirs)), id + ' has the same answer as ' + twin.qid + ': ' + mine + ' / ' + theirs)));
   });
   ['192.168.1.5', '192.168.1.47', '198.51.100.12', 'bare facts', 'kites.example', 'birds.example', 'cat sleeps', 'kite festival'].forEach((v) => assert(!pool.some((t) => t.includes(v)), v + ' is in a set question'));
 }
