@@ -51,7 +51,8 @@ const ROUTES = ['                +--- Router B ---+', 'Ana -- Home router       
 // a typed list of words in any order, with spaces, commas or "and" between them
 const anyOrder = (words) => {
   const perms = (a) => a.length < 2 ? [a] : a.flatMap((w, i) => perms(a.slice(0, i).concat(a.slice(i + 1))).map((p) => [w].concat(p)));
-  return perms(words).flatMap((p) => [p.join(' '), p.join(', '), p.join(','), p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1]]);
+  return perms(words).flatMap((p) => [p.join(' '), p.join(', '), p.join(','), p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1], p.join(' & '), p.join(' + '), p.join(' and '),
+    p.map((w) => '"' + w + '"').join(' and '), p.map((w) => '"' + w + '"').join(', ')]);
 };
 const SEARCH_PAGES = [['A', 'Greenhill Kite Festival', 'The kite festival is on Saturday in the park.'], ['B', 'How to Fly a Kite', 'Run into the wind and let the string out slowly.'],
   ['C', 'Greenhill Bus Times', 'The number 5 bus goes to the park every 20 minutes.']];
@@ -67,7 +68,7 @@ const test = {
         scheme: 'A network is two or more computers that are joined together, by cables or Wi-Fi. Being close does not matter; being joined does.' }),
       { id: 'a2', type: 'short', input: 'text', marks: 1,
         prompt: 'Ploy makes a video call to her friend on the school network. Networks let people communicate and share. Which one is Ploy doing? Type one word.',
-        accept: ['communicate', 'communicating', 'communicates', 'to communicate', 'she communicates', 'she is communicating'], placeholder: 'One word',
+        accept: ['communicate', 'communicating', 'communicates', 'to communicate', 'she communicates', 'she is communicating', 'communication', 'comunicate', 'she communicate', 'communicat', 'comunicating'], placeholder: 'One word',
         scheme: 'communicate: messages, emails and video calls. (Share is files, photos and devices such as a printer.)' },
       choice({ id: 'a3', prompt: 'Mai, Leo and Kim make one network. They plug their three laptops into a switch. Why do they need the switch?',
         options: ['Each laptop has one network socket. A switch has many.', 'A switch makes the data travel faster.', 'A switch joins the home network to the school network.', 'A switch keeps the pages of a website.'],
@@ -88,29 +89,29 @@ const test = {
       { id: 'b3', type: 'short', input: 'text', marks: 1,
         prompt: 'A message is split into 5 packets. Packet 3 was lost, so it was sent again and came last. The packets arrive at Ben\'s laptop in this order. What is the message? Type it.',
         grid: { header: ['Packet number', 'Word'], rows: [['2', 'cat'], ['5', 'Monday'], ['1', 'The'], ['4', 'on'], ['3', 'sleeps']] },
-        accept: ['The cat sleeps on Monday'], placeholder: 'The message',
+        accept: ['The cat sleeps on Monday', 'The cat sleep on Monday'], placeholder: 'The message',
         scheme: 'Sort the packets by their numbers: 1 The, 2 cat, 3 sleeps, 4 on, 5 Monday. (The order they arrive in is mixed up.)' },
       { id: 'b4', type: 'short', input: 'list', marks: 1,
         prompt: 'A photo is split into packets numbered 1 to 9. These packets arrive, in this order: 6, 1, 9, 4, 2, 7, 5. Which two packets are missing?',
         accept: ['3, 8', '8, 3'], placeholder: 'Two numbers', scheme: '3 and 8: sort the numbers, then find the gaps.' },
       { id: 'b5', type: 'short', input: 'text', marks: 1,
         prompt: 'Ana sends Ben a photo in packets. The Home router is joined to Router B and to Router C. Both are joined to the School router. Router B stops working. Which router do the packets go through instead?',
-        code: ROUTES, accept: ['Router C', 'C', 'router c.', 'through Router C', 'Router C instead', 'the Router C'], placeholder: 'The router',
+        code: ROUTES, accept: ['Router C', 'C', 'router c.', 'through Router C', 'Router C instead', 'the Router C', 'RouterC', 'it go through router C', 'it goes through Router C', 'goes through Router C', 'go through Router C', 'they go through Router C', 'the packets go through Router C', 'they go through Router C instead'], placeholder: 'The router',
         scheme: 'Router C: if a link breaks, routers send the packets another way, if there is one. (They are not lost, and they do not wait for Router B.)' }
     ] },
     { title: 'Addresses and the Web', questions: [
       { id: 'c1', type: 'short', input: 'code', marks: 1,
         prompt: 'Ben sends a message to Chi. Which address does the message carry?',
         grid: { header: ['Device', 'Address'], rows: [['Ana', '10.0.0.4'], ['Ben', '10.0.0.9'], ['Chi', '10.0.0.6'], ['Printer', '10.0.0.3']] },
-        accept: ['10.0.0.6'], placeholder: 'The address',
+        accept: ['10.0.0.6', '10.0.0.6.'], placeholder: 'The address',
         scheme: '10.0.0.6: data carries the address of the device it is going to, Chi. (10.0.0.9 is Ben, who sends it.)' },
       { id: 'c2', type: 'short', input: 'code', marks: 1,
         prompt: 'Ben and Chi both have the address 192.168.1.5. Ana has 192.168.1.2. The printer has 192.168.1.8. Type a new address for Chi. Keep 192.168.1. at the start.',
-        accept: c2Accept, placeholder: '192.168.1.',
+        accept: c2Accept.concat(c2Accept.map((a) => a + '.')), placeholder: '192.168.1.',
         scheme: 'Any 192.168.1. address that no device has: not .2, .5 or .8, and the last number from 0 to 255 (for example 192.168.1.6).' },
       { id: 'c3', type: 'short', input: 'code', marks: 1,
         prompt: 'Ben typed ipconfig in his terminal. The box below shows what he saw. Ana wants to send Ben a message. What must she type in the Send to box?',
-        code: IPCONFIG, accept: ['192.168.1.47'], placeholder: 'What Ana types',
+        code: IPCONFIG, accept: ['192.168.1.47', '192.168.1.47.'], placeholder: 'What Ana types',
         scheme: '192.168.1.47, Ben\'s IP address from the IPv4 Address line. (ipconfig is the command, and the network needs the address, not the name Ben.)' },
       choice({ id: 'c4', prompt: 'Kim opens www.birds.example. Her laptop asks the web server for the page. How does the page get to Kim\'s laptop?',
         options: ['The web server sends it back in packets, router to router.', 'It is already saved on Kim\'s laptop.', 'It goes in one piece along one cable from the web server.', 'The search engine sends it from its list.'],
@@ -126,12 +127,12 @@ const test = {
     { title: 'Searching the Web', questions: [
       { id: 'd1', type: 'short', input: 'text', marks: 1,
         prompt: 'Mo searches for: kite festival. The search engine\'s list has the three pages in the table. Which page will NOT be in his results at all? Type its letter.',
-        grid: { header: ['Page', 'Title', 'Text'], rows: SEARCH_PAGES }, accept: ['C', 'page C', 'C.', 'Greenhill Bus Times'], placeholder: 'A, B or C',
+        grid: { header: ['Page', 'Title', 'Text'], rows: SEARCH_PAGES }, accept: ['C', 'page C', 'C.', 'Greenhill Bus Times', 'C Greenhill Bus Times', 'C (Greenhill Bus Times)', 'C: Greenhill Bus Times', 'C, Greenhill Bus Times', 'page C Greenhill Bus Times'], placeholder: 'A, B or C',
         scheme: 'C: the search engine finds every page in its list that has a search term. C has neither kite nor festival. (B has kite, so it is in the results, ranked lower.)' },
       { id: 'd2', type: 'short', input: 'number', marks: 1, allowWords: true,
         prompt: 'Lin searches for: food for a panda. Only these three pages have her search terms. They are not in rank order. What rank is page A?',
         grid: { header: ['Page', 'Title', 'Text'], rows: RANK_PAGES },
-        accept: ['3', '3rd', 'third', 'three', 'rank 3', 'ranked 3rd', 'ranked third'], placeholder: '1, 2 or 3',
+        accept: ['3', '3rd', 'third', 'three', 'rank 3', 'ranked 3rd', 'ranked third', 'rank 3rd', 'rank third', 'it is 3rd', '3rd place'], placeholder: '1, 2 or 3',
         scheme: 'B has both search terms, so it is 1st. A and C have one each; C has its search term in the title, so C is 2nd and A is 3rd.' },
       { id: 'd3', type: 'short', input: 'text', marks: 1,
         prompt: 'Jay wants facts about the big animal called a bear. He types the search in the box below. One word is a real word, but spelt wrong for what he wants. Write that word, spelt right.',
