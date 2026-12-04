@@ -45,7 +45,16 @@ const C2_TAKEN = [2, 5, 8];
 const c2Accept = [];
 for (let n = 0; n <= 255; n++) if (!C2_TAKEN.includes(n)) c2Accept.push('192.168.1.' + n);
 const TRACE = ['Trace route to www.kites.example', '1.  Home router   192.168.1.1', '2.  Router A      81.2.3.1', '3.  Router D      81.2.3.4',
-  '4.  Router B      81.2.3.2', '5.  Router G      81.2.3.7', '6.  Web server    198.51.100.12'];
+  '4.  Router G      81.2.3.7', '5.  Web server    198.51.100.12'];
+const IPCONFIG = ['C:\\Users\\Ben> ipconfig', 'Windows IP Configuration', 'Ethernet adapter Ethernet:', '   IPv4 Address. . . : 192.168.1.47'];
+const ROUTES = ['                +--- Router B ---+', 'Ana -- Home router                  School router -- Ben', '                +--- Router C ---+'];
+// a typed list of words in any order, with spaces, commas or "and" between them
+const anyOrder = (words) => {
+  const perms = (a) => a.length < 2 ? [a] : a.flatMap((w, i) => perms(a.slice(0, i).concat(a.slice(i + 1))).map((p) => [w].concat(p)));
+  return perms(words).flatMap((p) => [p.join(' '), p.join(', '), p.join(','), p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1]]);
+};
+const SEARCH_PAGES = [['A', 'Greenhill Kite Festival', 'The kite festival is on Saturday in the park.'], ['B', 'How to Fly a Kite', 'Run into the wind and let the string out slowly.'],
+  ['C', 'Greenhill Bus Times', 'The number 5 bus goes to the park every 20 minutes.']];
 
 // ---------------------------------------------------------------- the test
 const test = {
@@ -57,16 +66,16 @@ const test = {
         answer: 'Yes. A cable joins them, so data can travel.',
         scheme: 'A network is two or more computers that are joined together, by cables or Wi-Fi. Being close does not matter; being joined does.' }),
       { id: 'a2', type: 'short', input: 'text', marks: 1,
-        prompt: 'A class has 25 laptops on a network. Pupils send messages and make video calls. They also use one printer and send files to each other. Networks let people communicate and ______. Write the missing word.',
-        accept: ['share', 'sharing', 'shares', 'to share', 'share things', 'share files', 'they share'], placeholder: 'One word',
-        scheme: 'share: files, photos and devices such as a printer. (Communicate is messages and video calls.)' },
+        prompt: 'Ploy makes a video call to her friend on the school network. Networks let people communicate and share. Which one is Ploy doing? Type one word.',
+        accept: ['communicate', 'communicating', 'communicates', 'to communicate', 'she communicates', 'she is communicating'], placeholder: 'One word',
+        scheme: 'communicate: messages, emails and video calls. (Share is files, photos and devices such as a printer.)' },
       choice({ id: 'a3', prompt: 'Mai, Leo and Kim make one network. They plug their three laptops into a switch. Why do they need the switch?',
         options: ['Each laptop has one network socket. A switch has many.', 'A switch makes the data travel faster.', 'A switch joins the home network to the school network.', 'A switch keeps the pages of a website.'],
         answer: 'Each laptop has one network socket. A switch has many.',
         scheme: 'A laptop has one network socket, so a third laptop cannot plug into a pair. A switch has many sockets, so every device plugs into it. (Joining networks is a router; keeping a website is a web server.)' }),
       { id: 'a4', type: 'short', input: 'number', marks: 1, allowWords: true,
-        prompt: 'Every device is plugged into one switch. Each laptop and printer has one network socket. 7 laptops and 2 printers are joined by the switch. How many cables are there?',
-        accept: count(9, ['cables', 'cable']), scheme: 'One cable for each device: 7 + 2 = 9. (The switch has no cable of its own to count.)' }
+        prompt: 'Room 1 has a switch and 4 laptops. Room 2 has a switch, 3 laptops and 1 printer. In each room, every device is plugged into the switch. One more cable joins the two switches. How many cables are there in all?',
+        accept: count(9, ['cables', 'cable']), scheme: 'One cable for each device: 4 in Room 1, 4 in Room 2, and 1 joining the switches: 9. (8 forgets the cable between the switches.)' }
     ] },
     { title: 'Routers, the Internet and Packets', questions: [
       choice({ id: 'b1', prompt: 'Ploy\'s home has a network. Her school has a network. Ploy\'s message to her teacher passes through a router. What does a router do?',
@@ -74,61 +83,62 @@ const test = {
         answer: 'It joins two or more networks together.',
         scheme: 'A router joins two or more networks together. A switch joins the devices inside one network; a web server keeps a website; a search engine finds web pages.' }),
       { id: 'b2', type: 'short', input: 'number', marks: 1, allowWords: true,
-        prompt: 'Ana\'s message goes: Ana, Home router, Router A, Router D, Router F, Router B, School router, Ben. How many routers does it pass through?',
-        accept: count(6, ['routers', 'router']), scheme: 'Home router, A, D, F, B and School router: 6. Ana and Ben are laptops, not routers.' },
+        prompt: 'Ana\'s message goes: Ana, Home router, Router A, Router D, Router A, Router E, Router B, School router, Ben. It goes back through Router A once. How many different routers does it pass through?',
+        accept: count(6, ['routers', 'router', 'different routers']), scheme: 'Home router, A, D, E, B and School router: 6 different routers. (7 counts Router A twice; 9 counts Ana and Ben, who are laptops.)' },
       { id: 'b3', type: 'short', input: 'text', marks: 1,
-        prompt: 'A message is split into packets. They arrive at Ben\'s laptop in this order. What is the message? Type it.',
-        grid: { header: ['Packet number', 'Word'], rows: [['3', 'mango'], ['1', 'Mai'], ['4', 'rice'], ['2', 'likes']] },
-        accept: ['Mai likes mango rice'], placeholder: 'The message',
-        scheme: 'Sort the packets by their numbers: 1 Mai, 2 likes, 3 mango, 4 rice. (The order they arrive in is mixed up.)' },
+        prompt: 'A message is split into 5 packets. Packet 3 was lost, so it was sent again and came last. The packets arrive at Ben\'s laptop in this order. What is the message? Type it.',
+        grid: { header: ['Packet number', 'Word'], rows: [['2', 'cat'], ['5', 'Monday'], ['1', 'The'], ['4', 'on'], ['3', 'sleeps']] },
+        accept: ['The cat sleeps on Monday'], placeholder: 'The message',
+        scheme: 'Sort the packets by their numbers: 1 The, 2 cat, 3 sleeps, 4 on, 5 Monday. (The order they arrive in is mixed up.)' },
       { id: 'b4', type: 'short', input: 'list', marks: 1,
-        prompt: 'A photo is split into packets numbered 1 to 9. These packets arrive: 1, 2, 4, 5, 6, 8 and 9. Which two packets are missing?',
-        accept: ['3, 7', '7, 3'], placeholder: 'Two numbers', scheme: '3 and 7: the gaps in the numbers.' },
-      choice({ id: 'b5', prompt: 'Ana sends Ben a photo in packets. On the way, one router stops working. There is another route to Ben. What happens to the packets?',
-        options: ['Routers send them to Ben another way.', 'They are all lost. The photo never arrives.', 'They wait until the router is mended.', 'Ana must send the whole photo again.'],
-        answer: 'Routers send them to Ben another way.',
-        scheme: 'If a link breaks, routers send the packets another way, if there is one. Only a lost packet is ever sent again.' })
+        prompt: 'A photo is split into packets numbered 1 to 9. These packets arrive, in this order: 6, 1, 9, 3, 2, 8, 5. Which two packets are missing?',
+        accept: ['4, 7', '7, 4'], placeholder: 'Two numbers', scheme: '4 and 7: sort the numbers, then find the gaps.' },
+      { id: 'b5', type: 'short', input: 'text', marks: 1,
+        prompt: 'Ana sends Ben a photo in packets. The Home router is joined to Router B and to Router C. Both are joined to the School router. Router B stops working. Which router do the packets go through instead?',
+        code: ROUTES, accept: ['Router C', 'C', 'router c.', 'through Router C', 'Router C instead', 'the Router C'], placeholder: 'The router',
+        scheme: 'Router C: if a link breaks, routers send the packets another way, if there is one. (They are not lost, and they do not wait for Router B.)' }
     ] },
     { title: 'Addresses and the Web', questions: [
-      { id: 'c1', type: 'short', input: 'text', marks: 1,
-        prompt: 'Ben sends a message to 10.0.0.6. Which device gets it?',
+      { id: 'c1', type: 'short', input: 'code', marks: 1,
+        prompt: 'Ben sends a message to Chi. Which address does the message carry?',
         grid: { header: ['Device', 'Address'], rows: [['Ana', '10.0.0.4'], ['Ben', '10.0.0.9'], ['Chi', '10.0.0.6'], ['Printer', '10.0.0.3']] },
-        accept: ['Chi', 'Chi\'s laptop', 'Chis laptop', 'Chi laptop', 'Chi\'s computer', 'Chi computer'], placeholder: 'The device',
-        scheme: 'Chi: data carries the address of the device it is going to, and 10.0.0.6 is Chi\'s. (Ben is the one sending it.)' },
+        accept: ['10.0.0.6'], placeholder: 'The address',
+        scheme: '10.0.0.6: data carries the address of the device it is going to, Chi. (10.0.0.9 is Ben, who sends it.)' },
       { id: 'c2', type: 'short', input: 'code', marks: 1,
         prompt: 'Ben and Chi both have the address 192.168.1.5. Ana has 192.168.1.2. The printer has 192.168.1.8. Type a new address for Chi. Keep 192.168.1. at the start.',
         accept: c2Accept, placeholder: '192.168.1.',
         scheme: 'Any 192.168.1. address that no device has: not .2, .5 or .8, and the last number from 0 to 255 (for example 192.168.1.6).' },
-      { id: 'c3', type: 'short', input: 'text', marks: 1,
-        prompt: 'Ben types a command in the terminal and presses Enter. His computer shows: IPv4 Address 192.168.1.40. Which command did he type?',
-        accept: ['ipconfig', 'ip config', 'ipconfig.exe'], placeholder: 'The command', scheme: 'ipconfig shows the computer\'s own IP address on the IPv4 Address line.' },
-      choice({ id: 'c4', prompt: 'Kim opens the website www.birds.example. The pages are not saved on her laptop. Where do they come from?',
-        options: ['A web server on the internet', 'Kim\'s own laptop', 'The router in Kim\'s home', 'The search engine\'s list'], answer: 'A web server on the internet',
-        scheme: 'A website is kept on a web server, a computer on the internet. It sends the pages back in packets, router to router.' }),
-      choice({ id: 'c5', prompt: 'Kim says: "The internet and the World Wide Web are the same thing." Which answer is right?',
-        options: ['No. The web is the web pages on web servers. The internet carries them.', 'Yes. They are two names for the same thing.',
-          'No. The internet is the web pages. The web is the networks and routers.', 'No. The web is one very big computer in another country.'],
-        answer: 'No. The web is the web pages on web servers. The internet carries them.',
-        scheme: 'The World Wide Web is all the web pages kept on web servers. The internet is the networks joined by routers that carry them.' }),
-      { id: 'c6', type: 'short', input: 'code', marks: 1, prompt: 'Read the trace. Type the address of the web server that keeps www.kites.example.', code: TRACE,
-        accept: ['198.51.100.12'], placeholder: 'The address', scheme: 'The last hop is the web server: 198.51.100.12. (81.2.3.7 is Router G, the last router.)' }
+      { id: 'c3', type: 'short', input: 'code', marks: 1,
+        prompt: 'Ben typed ipconfig in his terminal. The box below shows what he saw. Ana wants to send Ben a message. What must she type in the Send to box?',
+        code: IPCONFIG, accept: ['192.168.1.47'], placeholder: 'What Ana types',
+        scheme: '192.168.1.47, Ben\'s IP address from the IPv4 Address line. (ipconfig is the command, and the network needs the address, not the name Ben.)' },
+      choice({ id: 'c4', prompt: 'Kim opens www.birds.example. Her laptop asks the web server for the page. How does the page get to Kim\'s laptop?',
+        options: ['The web server sends it back in packets, router to router.', 'It is already saved on Kim\'s laptop.', 'It goes in one piece along one cable from the web server.', 'The search engine sends it from its list.'],
+        answer: 'The web server sends it back in packets, router to router.',
+        scheme: 'The web server sends the page back, in packets, router to router. No one cable goes all the way, and the page is not saved on the laptop.' }),
+      choice({ id: 'c5', prompt: 'Ana makes a video call to her grandma in another city. She opens no web page. What does the call use?',
+        options: ['The internet only', 'The World Wide Web only', 'Both the internet and the World Wide Web', 'Neither: a video call needs no network'],
+        answer: 'The internet only',
+        scheme: 'The internet (networks joined by routers) carries video calls and messages too. The World Wide Web is only the web pages on web servers.' }),
+      { id: 'c6', type: 'short', input: 'number', marks: 1, allowWords: true, prompt: 'Read the trace. How many routers are on the way to the web server?', code: TRACE,
+        accept: count(4, ['routers', 'router']), placeholder: 'A number', scheme: 'Home router, Router A, Router D and Router G: 4. The last hop is the web server, not a router. (5 counts the web server.)' }
     ] },
     { title: 'Searching the Web', questions: [
-      choice({ id: 'd1', prompt: 'Ana searches for tiger. The results come in less than a second. How can the search engine be so fast?',
-        options: ['It looks in its list of web pages and their words.', 'It reads every web page in the world, right then.', 'It only looks at websites about animals.', 'It looks on Ana\'s own laptop.'],
-        answer: 'It looks in its list of web pages and their words.',
-        scheme: 'It visits web pages all the time and keeps a list of the pages and the words on them. When you search, it looks in its list.' }),
+      { id: 'd1', type: 'short', input: 'text', marks: 1,
+        prompt: 'Mo searches for: kite festival. The search engine\'s list has the three pages in the table. Which page will NOT be in his results at all? Type its letter.',
+        grid: { header: ['Page', 'Title', 'Text'], rows: SEARCH_PAGES }, accept: ['C', 'page C', 'C.', 'Greenhill Bus Times'], placeholder: 'A, B or C',
+        scheme: 'C: the search engine finds every page in its list that has a search term. C has neither kite nor festival. (B has kite, so it is in the results, ranked lower.)' },
       { id: 'd2', type: 'short', input: 'number', marks: 1, allowWords: true,
-        prompt: 'Lin\'s search terms are ' + RANK_TERMS.join(' and ') + '. Only these three pages have her search terms. They are not in rank order. What rank is page A?',
+        prompt: 'Lin searches for: food for a panda. Only these three pages have her search terms. They are not in rank order. What rank is page A?',
         grid: { header: ['Page', 'Title', 'Text'], rows: RANK_PAGES },
         accept: ['3', '3rd', 'third', 'three', 'rank 3', 'ranked 3rd', 'ranked third'], placeholder: '1, 2 or 3',
         scheme: 'B has both search terms, so it is 1st. A and C have one each; C has its search term in the title, so C is 2nd and A is 3rd.' },
       { id: 'd3', type: 'short', input: 'text', marks: 1,
-        prompt: 'Jay types the search in the box below. One word is spelt wrong, so the search engine cannot find it in its list. Write that word, spelt right.',
-        code: ['elefant facts'], accept: ['elephant', 'elephants', 'elephant facts'], placeholder: 'The word', scheme: 'elephant. No page has the word elefant.' },
-      choice({ id: 'd4', prompt: 'Lin types the search in the box below. Which words does the search engine leave out?', code: ['how is a kite made'],
-        options: ['how, is, a', 'kite, made', 'kite', 'how, made'], answer: 'how, is, a',
-        scheme: 'Small words like how, is and a are on almost every page, so they do not help. kite and made are the key words.' }),
+        prompt: 'Jay wants facts about the big animal called a bear. He types the search in the box below. One word is a real word, but spelt wrong for what he wants. Write that word, spelt right.',
+        code: ['bare facts'], accept: ['bear', 'bears', 'bear facts'], placeholder: 'The word', scheme: 'bear. bare is a real word, so pages about bare things come up, not bears.' },
+      { id: 'd4', type: 'short', input: 'text', marks: 1, prompt: 'Lin types the search in the box below. Which words does the search engine KEEP and use? Type them.', code: ['how is a kite made'],
+        accept: anyOrder(['kite', 'made']), placeholder: 'The words it keeps',
+        scheme: 'kite and made. Small words like how, is and a are on almost every page, so the search engine leaves them out.' },
       choice({ id: 'd5', prompt: 'Nok wants facts about the fruit called an apple. Which search terms are best?',
         options: ['apple fruit facts', 'apple', 'the apple please', 'aple fruit facts'], answer: 'apple fruit facts',
         scheme: 'apple has two meanings (a fruit and a phone company), so it needs one more word. Leave out small words, and spell the words right.' }),
@@ -161,8 +171,8 @@ assert(!/[–—]|&mdash;|&ndash;/.test(testText), 'dash in test');
 qs.forEach((q) => assert(!/\n/.test(q.prompt), q.id + ' prompt has a line break (the Tests page shows one paragraph)'));
 assert(!/\bURL\b|\bLAN\b|\bWAN\b|\bDNS\b|\bhub\b|\bmodem\b|\bmario\b/i.test(testText), 'a term the unit does not teach');
 // No question gives away another question's typed answer.
-[['a2', /\bshar/i, []], ['c1', /\bChi\b/, ['a3', 'c2']], ['c3', /ipconfig/i, []], ['c6', /198\.51\.100\.12/, []], ['b3', /Mai likes mango rice/i, []]].forEach(([id, re, allowed]) =>
-  qs.filter((q) => q.id !== id && !allowed.includes(q.id)).forEach((q) => assert(!re.test(JSON.stringify(q)), id + ' answer shown in ' + q.id)));
+[['a2', /communicat/i, ['a2']], ['c1', /10\.0\.0\.6/, []], ['c3', /192\.168\.1\.47/, []], ['b5', /Router C/, []], ['d4', /kite made/i, []], ['b3', /cat sleeps on/i, []]].forEach(([id, re, allowed]) =>
+  qs.filter((q) => q.id !== id && !allowed.includes(q.id)).forEach((q) => assert(!re.test(JSON.stringify([q.prompt, q.code, q.grid, q.options])), id + ' answer shown in ' + q.id)));
 
 // No test question repeats a question of y6-networks or y6-search (the revision set draws from them).
 {
@@ -176,14 +186,21 @@ assert(!/\bURL\b|\bLAN\b|\bWAN\b|\bDNS\b|\bhub\b|\bmodem\b|\bmario\b/i.test(test
   const pool = sets['y6-networks'].questions.concat(sets['y6-search'].questions).map((q) => norm(q.text));
   qs.forEach((q) => {
     const p = norm(q.prompt);
-    // the first sentence (the scenario) of a test question is in no set question; a4 opens with the lesson's own rule
-    // ("Every device is plugged into one switch."), and its numbers (7 laptops, 2 printers) are in no set question
+    // the first sentence (the scenario) of a test question is in no set question
     const first = norm(q.prompt.split(/[.?:\n]/)[0]);
-    const shared = q.id === 'a4';
-    assert(!pool.some((t) => t.includes(p) || (!shared && first.length > 25 && t.includes(first))), q.id + ' repeats a set question');
-    if (shared) assert(!pool.some((t) => t.includes('7 laptops and 2 printers')), 'a4 numbers');
+    assert(!pool.some((t) => t.includes(p) || (first.length > 25 && t.includes(first))), q.id + ' repeats a set question');
   });
-  ['192.168.1.5', '198.51.100.12', 'elefant', 'kites.example', 'birds.example', 'mango rice'].forEach((v) => assert(!pool.some((t) => t.includes(v)), v + ' is in a set question'));
+  // James 2026-12-04 "Make it fair": a test question never has the same answer as its revision twin, so recalling the
+  // revision round earns nothing. Twins in pick order: a1 a2 a3 a4 b1 b2 b3 b4 b5 c1 c2 c3 c4 c5 c6 d1 d2 d3 d4 d5 d6.
+  const ids = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'b4', 'b5', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6'];
+  ids.forEach((id, i) => {
+    const q = qs.find((x) => x.id === id), twin = rev.questions[i];
+    if (q.type === 'long' || id === 'c2') return; // c2 accepts any free address; its twin's table and taken addresses differ
+    const mine = norm(q.type === 'choice' ? q.answer : q.accept[0]);
+    const theirs = norm(String(twin.model).replace(/^option [a-d]:\s*/i, '').split('\n').map((l) => l.replace(/^[^:]*:\s*/, '')).join(' '));
+    assert(mine !== theirs && !(mine.length > 3 && theirs.includes(mine)) && !(q.type !== 'choice' && theirs.length > 3 && mine.includes(theirs)), id + ' has the same answer as ' + twin.qid + ': ' + mine + ' / ' + theirs);
+  });
+  ['192.168.1.5', '192.168.1.47', '198.51.100.12', 'bare facts', 'kites.example', 'birds.example', 'cat sleeps', 'kite festival'].forEach((v) => assert(!pool.some((t) => t.includes(v)), v + ' is in a set question'));
 }
 
 // ---------------------------------------------------------------- write the test into TestBank.gs
