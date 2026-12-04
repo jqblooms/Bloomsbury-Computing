@@ -59,7 +59,7 @@ const SEARCH_PAGES = [['A', 'Greenhill Kite Festival', 'The kite festival is on 
 
 // ---------------------------------------------------------------- the test
 const test = {
-  id: 'y6-term1b', title: 'Year 6 Term 1b Test', subtitle: 'Computer networks: networks and switches, routers and packets, addresses and the web, searching the web', year: 'year6', minutes: 30,
+  id: 'y6-term1b', title: 'Year 6 Term 1b Test', subtitle: 'Computer networks: networks and switches, routers and packets, addresses and the web, searching the web', year: 'year6', minutes: 30, aiMark: true, // James 2026-12-04: "Just make haiku mark it" (shell TestsAi.gs)
   sections: [
     { title: 'Networks and Switches', questions: [
       choice({ id: 'a1', prompt: 'Kim\'s computer is in the library. Leo\'s computer is in the art room. A long cable joins the two computers. Are they a network?',
