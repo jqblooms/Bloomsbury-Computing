@@ -6976,6 +6976,143 @@
        "text": "[1]"
       }
      ]
+    },
+    {
+     "qid": "y10c-own-in-cpu",
+     "text": "Tick (✓) one box in each row to show whether each component is built into the CPU.\nComponent | Built into the CPU | Not built into the CPU\narithmetic logic unit (ALU) | [ ] | [ ]\nrandom access memory (RAM) | [ ] | [ ]\naccumulator (ACC) | [ ] | [ ]\nread only memory (ROM) | [ ] | [ ]\n[4]",
+     "marks": 4,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Tick (✓) one box in each row to show whether each component is built into the CPU."
+      },
+      {
+       "type": "tickGrid",
+       "head": [
+        "Component",
+        "Built into the CPU",
+        "Not built into the CPU"
+       ],
+       "rows": [
+        [
+         "arithmetic logic unit (ALU)"
+        ],
+        [
+         "random access memory (RAM)"
+        ],
+        [
+         "accumulator (ACC)"
+        ],
+        [
+         "read only memory (ROM)"
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[4]"
+      }
+     ]
+    },
+    {
+     "qid": "y10c-own-reg-or-not",
+     "text": "Tick (✓) one box in each row to show whether each component is a register.\nComponent | Register | Not a register\ncontrol unit (CU) | [ ] | [ ]\nmemory address register (MAR) | [ ] | [ ]\nclock | [ ] | [ ]\naccumulator (ACC) | [ ] | [ ]\n[4]",
+     "marks": 4,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Tick (✓) one box in each row to show whether each component is a register."
+      },
+      {
+       "type": "tickGrid",
+       "head": [
+        "Component",
+        "Register",
+        "Not a register"
+       ],
+       "rows": [
+        [
+         "control unit (CU)"
+        ],
+        [
+         "memory address register (MAR)"
+        ],
+        [
+         "clock"
+        ],
+        [
+         "accumulator (ACC)"
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[4]"
+      }
+     ]
+    },
+    {
+     "qid": "y10c-own-cu-alu",
+     "text": "The control unit (CU) and the arithmetic logic unit (ALU) are both built into the CPU.\nDescribe the role of the CU and the role of the ALU in the fetch-decode-execute cycle.\nCU ........\nALU ........\n[2]",
+     "marks": 2,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The control unit (CU) and the arithmetic logic unit (ALU) are both built into the CPU.\nDescribe the role of the CU and the role of the ALU in the fetch-decode-execute cycle."
+      },
+      {
+       "type": "line",
+       "label": "CU"
+      },
+      {
+       "type": "line",
+       "label": "ALU"
+      },
+      {
+       "type": "para",
+       "text": "[2]"
+      }
+     ]
+    },
+    {
+     "qid": "y10c-own-fetch-regs",
+     "text": "Complete the table with the register for each step of the fetch stage. The steps are in order.\nRegister | What happens\n........ | It holds the address of the next instruction to be fetched.\n........ | The address is copied into it, then sent to RAM on the address bus.\n........ | The instruction from RAM is stored in it first.\n........ | The instruction is copied into it, ready to be decoded by the CU.\n[4]",
+     "marks": 4,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Complete the table with the register for each step of the fetch stage. The steps are in order."
+      },
+      {
+       "type": "table",
+       "head": [
+        "Register",
+        "What happens"
+       ],
+       "rows": [
+        [
+         "",
+         "It holds the address of the next instruction to be fetched."
+        ],
+        [
+         "",
+         "The address is copied into it, then sent to RAM on the address bus."
+        ],
+        [
+         "",
+         "The instruction from RAM is stored in it first."
+        ],
+        [
+         "",
+         "The instruction is copied into it, ready to be decoded by the CU."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[4]"
+      }
+     ]
     }
    ]
   },
@@ -7465,6 +7602,68 @@
       {
        "type": "para",
        "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y10p-own-split",
+     "text": "A computer has a 3 GHz quad-core processor. A program runs on it.\nThe program cannot be split into parts.\nExplain why the program does not run faster than on a 3 GHz single-core processor.\n[2]",
+     "marks": 2,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A computer has a 3 GHz quad-core processor. A program runs on it.\nThe program cannot be split into parts.\nExplain why the program does not run faster than on a 3 GHz single-core processor."
+      },
+      {
+       "type": "lines",
+       "rows": 4
+      },
+      {
+       "type": "para",
+       "text": "[2]"
+      }
+     ]
+    },
+    {
+     "qid": "y10p-own-combined",
+     "text": "A tablet computer has a 1.8 GHz quad-core processor.\nTick (✓) one box to show which statement is correct.\nA The processor has a clock speed of 7.2 GHz.\nB Each core can perform 1.8 billion FDE cycles per second.\nC Each core can perform 0.45 billion FDE cycles per second.\nD The four cores must take turns to perform FDE cycles.\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A tablet computer has a 1.8 GHz quad-core processor.\nTick (✓) one box to show which statement is correct."
+      },
+      {
+       "type": "options",
+       "items": [
+        "The processor has a clock speed of 7.2 GHz.",
+        "Each core can perform 1.8 billion FDE cycles per second.",
+        "Each core can perform 0.45 billion FDE cycles per second.",
+        "The four cores must take turns to perform FDE cycles."
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y10p-own-compare",
+     "text": "A laptop has a 3.2 GHz dual-core processor.\nA desktop computer has a 2.0 GHz quad-core processor.\nExplain how the clock speed and the number of cores of each processor can affect its performance.\n[4]",
+     "marks": 4,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A laptop has a 3.2 GHz dual-core processor.\nA desktop computer has a 2.0 GHz quad-core processor.\nExplain how the clock speed and the number of cores of each processor can affect its performance."
+      },
+      {
+       "type": "lines",
+       "rows": 6
+      },
+      {
+       "type": "para",
+       "text": "[4]"
       }
      ]
     }
@@ -13183,6 +13382,1316 @@
    ]
   },
   {
+   "setId": "y10-control-systems",
+   "title": "Sensors and Microprocessors",
+   "year": "Year 10",
+   "unit": "3.1 Computer Architecture",
+   "questions": [
+    {
+     "qid": "y10s-own-adc",
+     "text": "A sensor sends analogue data. A microprocessor can only process digital data.\nTick (✓) one box to show which device converts the analogue data to digital data.\nA actuator\nB analogue-to-digital converter (ADC)\nC control unit (CU)\nD sensor\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A sensor sends analogue data. A microprocessor can only process digital data.\nTick (✓) one box to show which device converts the analogue data to digital data."
+      },
+      {
+       "type": "options",
+       "items": [
+        "actuator",
+        "analogue-to-digital converter (ADC)",
+        "control unit (CU)",
+        "sensor"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-own-adc-fde",
+     "text": "Tick (✓) one box in each row to show whether each statement is true or false.\nStatement | True | False\nAn ADC converts the analogue data from a sensor to digital data. | [ ] | [ ]\nThe microprocessor uses its instruction set to convert analogue data to digital data. | [ ] | [ ]\nThe instruction set is used to decode instructions in the FDE cycle. | [ ] | [ ]\n[3]",
+     "marks": 3,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Tick (✓) one box in each row to show whether each statement is true or false."
+      },
+      {
+       "type": "tickGrid",
+       "head": [
+        "Statement",
+        "True",
+        "False"
+       ],
+       "rows": [
+        [
+         "An ADC converts the analogue data from a sensor to digital data."
+        ],
+        [
+         "The microprocessor uses its instruction set to convert analogue data to digital data."
+        ],
+        [
+         "The instruction set is used to decode instructions in the FDE cycle."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[3]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-own-stored",
+     "text": "A greenhouse uses a temperature sensor and a microprocessor.\nThe microprocessor receives a temperature reading from the sensor.\nState what the microprocessor compares the reading with.\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A greenhouse uses a temperature sensor and a microprocessor.\nThe microprocessor receives a temperature reading from the sensor.\nState what the microprocessor compares the reading with."
+      },
+      {
+       "type": "lines",
+       "rows": 1
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-own-heater",
+     "text": "A heating system keeps a room at 20 °C. A temperature sensor sends readings to a microprocessor.\nThe stored value is 20 °C.\nTick (✓) one box in each row to show what the microprocessor does for each reading.\nReading | Turn heater on | Turn heater off | No action\n25 °C | [ ] | [ ] | [ ]\n20 °C | [ ] | [ ] | [ ]\n16 °C | [ ] | [ ] | [ ]\n[3]",
+     "marks": 3,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A heating system keeps a room at 20 °C. A temperature sensor sends readings to a microprocessor.\nThe stored value is 20 °C.\nTick (✓) one box in each row to show what the microprocessor does for each reading."
+      },
+      {
+       "type": "tickGrid",
+       "head": [
+        "Reading",
+        "Turn heater on",
+        "Turn heater off",
+        "No action"
+       ],
+       "rows": [
+        [
+         "25 °C"
+        ],
+        [
+         "20 °C"
+        ],
+        [
+         "16 °C"
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[3]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-own-cooling",
+     "text": "An air-conditioning system can only cool a room. A temperature sensor sends readings to a microprocessor.\nThe stored value is 22 °C.\nTick (✓) one box in each row to show what the microprocessor does for each reading.\nReading | Turn cooling on | Turn cooling off | No action\n26 °C | [ ] | [ ] | [ ]\n18 °C | [ ] | [ ] | [ ]\n22 °C | [ ] | [ ] | [ ]\n[3]",
+     "marks": 3,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "An air-conditioning system can only cool a room. A temperature sensor sends readings to a microprocessor.\nThe stored value is 22 °C.\nTick (✓) one box in each row to show what the microprocessor does for each reading."
+      },
+      {
+       "type": "tickGrid",
+       "head": [
+        "Reading",
+        "Turn cooling on",
+        "Turn cooling off",
+        "No action"
+       ],
+       "rows": [
+        [
+         "26 °C"
+        ],
+        [
+         "18 °C"
+        ],
+        [
+         "22 °C"
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[3]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-own-lights",
+     "text": "A meeting room has a red light and a green light above its door. A sensor and a microprocessor control the lights.\nWhen the room is in use, only the red light is on. Otherwise, only the green light is on.\nTick (✓) one box in each row to show the signal the microprocessor sends.\nData from the sensor | Red on and green off | Green on and red off\nThe room is in use. | [ ] | [ ]\nThe room is empty. | [ ] | [ ]\n[2]",
+     "marks": 2,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A meeting room has a red light and a green light above its door. A sensor and a microprocessor control the lights.\nWhen the room is in use, only the red light is on. Otherwise, only the green light is on.\nTick (✓) one box in each row to show the signal the microprocessor sends."
+      },
+      {
+       "type": "tickGrid",
+       "head": [
+        "Data from the sensor",
+        "Red on and green off",
+        "Green on and red off"
+       ],
+       "rows": [
+        [
+         "The room is in use."
+        ],
+        [
+         "The room is empty."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[2]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-own-actuator",
+     "text": "A microprocessor sends a signal to turn a fan on.\nGive the name of the device that turns the fan on when it receives the signal.\nDevice ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A microprocessor sends a signal to turn a fan on.\nGive the name of the device that turns the fan on when it receives the signal."
+      },
+      {
+       "type": "line",
+       "label": "Device"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-own-who",
+     "text": "A fan system uses a temperature sensor, a microprocessor and an actuator.\nTick (✓) one box in each row to show which device does each job.\nJob | Sensor | Microprocessor | Actuator\nIt measures the temperature. | [ ] | [ ] | [ ]\nIt compares the data with the stored value. | [ ] | [ ] | [ ]\nIt sends a signal to turn the fan on. | [ ] | [ ] | [ ]\nIt turns the fan on. | [ ] | [ ] | [ ]\n[4]",
+     "marks": 4,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A fan system uses a temperature sensor, a microprocessor and an actuator.\nTick (✓) one box in each row to show which device does each job."
+      },
+      {
+       "type": "tickGrid",
+       "head": [
+        "Job",
+        "Sensor",
+        "Microprocessor",
+        "Actuator"
+       ],
+       "rows": [
+        [
+         "It measures the temperature."
+        ],
+        [
+         "It compares the data with the stored value."
+        ],
+        [
+         "It sends a signal to turn the fan on."
+        ],
+        [
+         "It turns the fan on."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[4]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-own-order",
+     "text": "A heating system uses a temperature sensor and a microprocessor.\nFive steps of the system are shown.\nWrite the numbers 1 to 5 in the table to show the order of the steps.\nOrder | Step\n........ | The microprocessor compares the data with the stored value.\n........ | The process repeats.\n........ | The sensor takes a reading.\n........ | The microprocessor sends a signal to an actuator.\n........ | An ADC converts the reading to digital data.\n[5]",
+     "marks": 5,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A heating system uses a temperature sensor and a microprocessor.\nFive steps of the system are shown.\nWrite the numbers 1 to 5 in the table to show the order of the steps."
+      },
+      {
+       "type": "table",
+       "head": [
+        "Order",
+        "Step"
+       ],
+       "rows": [
+        [
+         "",
+         "The microprocessor compares the data with the stored value."
+        ],
+        [
+         "",
+         "The process repeats."
+        ],
+        [
+         "",
+         "The sensor takes a reading."
+        ],
+        [
+         "",
+         "The microprocessor sends a signal to an actuator."
+        ],
+        [
+         "",
+         "An ADC converts the reading to digital data."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[5]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-own-fridge",
+     "text": "A fridge keeps food at 4 °C. It has a cooling unit that can be turned on or off.\nThe fridge uses a temperature sensor and a microprocessor.\nDescribe how the sensor and the microprocessor keep the fridge at 4 °C.\n[6]",
+     "marks": 6,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A fridge keeps food at 4 °C. It has a cooling unit that can be turned on or off.\nThe fridge uses a temperature sensor and a microprocessor.\nDescribe how the sensor and the microprocessor keep the fridge at 4 °C."
+      },
+      {
+       "type": "lines",
+       "rows": 7
+      },
+      {
+       "type": "para",
+       "text": "[6]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-26j11-7cii",
+     "text": "Cambridge IGCSE 0478/11, June 2026, Question 7(c)(ii)\nA child has a robot animal. The robot animal can perform actions like making a noise and walking around a room.\nIf the robot animal is walking and it senses an object is less than 10 cm away, it will stop.\nThe robot animal has electrical components that include sensors, a microprocessor and actuators.\nThe sensor continuously sends digitised data to the microprocessor.\nDescribe how the microprocessor uses the data from the sensor to stop the robot animal when an object is less than 10 cm away.\n[3]",
+     "marks": 3,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Cambridge IGCSE 0478/11, June 2026, Question 7(c)(ii)\nA child has a robot animal. The robot animal can perform actions like making a noise and walking around a room.\nIf the robot animal is walking and it senses an object is less than 10 cm away, it will stop.\nThe robot animal has electrical components that include sensors, a microprocessor and actuators.\nThe sensor continuously sends digitised data to the microprocessor.\nDescribe how the microprocessor uses the data from the sensor to stop the robot animal when an object is less than 10 cm away."
+      },
+      {
+       "type": "lines",
+       "rows": 4
+      },
+      {
+       "type": "para",
+       "text": "[3]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-23j11-5b",
+     "text": "Cambridge IGCSE 0478/11, June 2023, Question 5(b)\nA farm has an automated drinking system for its animals. The drinking system has a water bowl that contains the water. When the water bowl is empty, it is automatically refilled.\nThe system uses a sensor and a microprocessor.\nDescribe how the sensor and the microprocessor are used to automatically refill the water bowl.\n[6]",
+     "marks": 6,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Cambridge IGCSE 0478/11, June 2023, Question 5(b)\nA farm has an automated drinking system for its animals. The drinking system has a water bowl that contains the water. When the water bowl is empty, it is automatically refilled.\nThe system uses a sensor and a microprocessor.\nDescribe how the sensor and the microprocessor are used to automatically refill the water bowl."
+      },
+      {
+       "type": "lines",
+       "rows": 7
+      },
+      {
+       "type": "para",
+       "text": "[6]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-22n12-2a",
+     "text": "Cambridge IGCSE 0478/12, November 2022, Question 2(a)\nAn automated water tap system uses a sensor and a microprocessor to operate. Water flows from the tap when a person's hands are placed underneath the tap. Water stops flowing when the person's hands are removed from underneath the tap.\nExplain how the water tap system uses a sensor and a microprocessor to operate.\n[6]",
+     "marks": 6,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Cambridge IGCSE 0478/12, November 2022, Question 2(a)\nAn automated water tap system uses a sensor and a microprocessor to operate. Water flows from the tap when a person's hands are placed underneath the tap. Water stops flowing when the person's hands are removed from underneath the tap.\nExplain how the water tap system uses a sensor and a microprocessor to operate."
+      },
+      {
+       "type": "lines",
+       "rows": 7
+      },
+      {
+       "type": "para",
+       "text": "[6]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-21n11-9b",
+     "text": "Cambridge IGCSE 0478/11, November 2021, Question 9(b)\nA washing machine uses sensors and a microprocessor to control the washing cycle of clothes.\nDescribe how the sensor and the microprocessor are used to make sure the water remains at 30 °C.\n[6]",
+     "marks": 6,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Cambridge IGCSE 0478/11, November 2021, Question 9(b)\nA washing machine uses sensors and a microprocessor to control the washing cycle of clothes.\nDescribe how the sensor and the microprocessor are used to make sure the water remains at 30 °C."
+      },
+      {
+       "type": "lines",
+       "rows": 7
+      },
+      {
+       "type": "para",
+       "text": "[6]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-21j11-5",
+     "text": "Cambridge IGCSE 0478/11, June 2021, Question 5\nJamelia has a greenhouse that she uses to grow fruit and vegetables. She needs to make sure the temperature in the greenhouse stays between 25 °C and 30 °C (inclusive).\nA system that has a temperature sensor and a microprocessor is used to maintain the temperature in the greenhouse. The system will:\n• open a window and turn a heater off if it gets too hot\n• close a window and turn a heater on if it gets too cold.\nDescribe how the system uses the temperature sensor and the microprocessor to maintain the temperature in the greenhouse.\n[8]",
+     "marks": 8,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Cambridge IGCSE 0478/11, June 2021, Question 5\nJamelia has a greenhouse that she uses to grow fruit and vegetables. She needs to make sure the temperature in the greenhouse stays between 25 °C and 30 °C (inclusive).\nA system that has a temperature sensor and a microprocessor is used to maintain the temperature in the greenhouse. The system will:\n• open a window and turn a heater off if it gets too hot\n• close a window and turn a heater on if it gets too cold.\nDescribe how the system uses the temperature sensor and the microprocessor to maintain the temperature in the greenhouse."
+      },
+      {
+       "type": "lines",
+       "rows": 8
+      },
+      {
+       "type": "para",
+       "text": "[8]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-22m12-6",
+     "text": "Cambridge IGCSE 0478/12, March 2022, Question 6\nA business uses a closed-circuit television (CCTV) system that starts recording when motion is detected. It stops recording after two minutes if no further motion is detected. The system uses a motion sensor and a microprocessor.\nDescribe how the motion sensor and microprocessor work together to control the CCTV system.\n[7]",
+     "marks": 7,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Cambridge IGCSE 0478/12, March 2022, Question 6\nA business uses a closed-circuit television (CCTV) system that starts recording when motion is detected. It stops recording after two minutes if no further motion is detected. The system uses a motion sensor and a microprocessor.\nDescribe how the motion sensor and microprocessor work together to control the CCTV system."
+      },
+      {
+       "type": "lines",
+       "rows": 8
+      },
+      {
+       "type": "para",
+       "text": "[7]"
+      }
+     ]
+    },
+    {
+     "qid": "y10s-21j12-5b",
+     "text": "Cambridge IGCSE 0478/12, June 2021, Question 5(b)\nA security light system is used by a factory. The light only comes on when it is dark and when movement is detected. The light will stay on for 1 minute before switching off.\nSensors and a microprocessor are used to control the security light system.\nDescribe how the sensors and the microprocessor control the security light system.\n[8]",
+     "marks": 8,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Cambridge IGCSE 0478/12, June 2021, Question 5(b)\nA security light system is used by a factory. The light only comes on when it is dark and when movement is detected. The light will stay on for 1 minute before switching off.\nSensors and a microprocessor are used to control the security light system.\nDescribe how the sensors and the microprocessor control the security light system."
+      },
+      {
+       "type": "lines",
+       "rows": 8
+      },
+      {
+       "type": "para",
+       "text": "[8]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "setId": "y7-fix-questions",
+   "title": "Python and Project Plans Practice",
+   "year": "Year 7",
+   "unit": "Unit 2 Text-based Programming",
+   "questions": [
+    {
+     "qid": "y7f-in-type",
+     "text": "A program has this line:\nnum = input(\"Number? \")\nThe user enters 25.\nTick (✓) one box to identify the data type of num.\nA Integer\nB Real\nC String\nD It depends on what the user enters\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A program has this line:\nnum = input(\"Number? \")\nThe user enters 25.\nTick (✓) one box to identify the data type of num."
+      },
+      {
+       "type": "options",
+       "items": [
+        "Integer",
+        "Real",
+        "String",
+        "It depends on what the user enters"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-join3",
+     "text": "a = input(\"Number? \")\nb = input(\"Number? \")\nprint(a + b + a)\nThe user enters 4, then 1.\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "a = input(\"Number? \")",
+        "b = input(\"Number? \")",
+        "print(a + b + a)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user enters 4, then 1.\nState the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-which-int",
+     "text": "A program asks how many goals a team scored. It adds the goals of two games together.\nTick (✓) one box to identify what should go round input().\nA int()\nB float()\nC str()\nD nothing\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A program asks how many goals a team scored. It adds the goals of two games together.\nTick (✓) one box to identify what should go round input()."
+      },
+      {
+       "type": "options",
+       "items": [
+        "int()",
+        "float()",
+        "str()",
+        "nothing"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-str-fix",
+     "text": "1  points = int(input(\"Points? \"))\n2  print(\"Points: \" + points)\nLine 2 stops with an error.\nGive the function that must go round points on line 2 so the program works.\nFunction ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "numbered": true,
+       "lines": [
+        "points = int(input(\"Points? \"))",
+        "print(\"Points: \" + points)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Line 2 stops with an error.\nGive the function that must go round points on line 2 so the program works."
+      },
+      {
+       "type": "line",
+       "label": "Function"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-lead0",
+     "text": "code = int(input(\"Code? \"))\nprint(code)\nThe user enters 0472.\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "code = int(input(\"Code? \"))",
+        "print(code)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user enters 0472.\nState the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-comma2",
+     "text": "city = input(\"City? \")\nn = int(input(\"Number? \"))\nprint(city, \"has\", n * 3, \"parks\")\nThe user enters Krabi, then 4.\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "city = input(\"City? \")",
+        "n = int(input(\"Number? \"))",
+        "print(city, \"has\", n * 3, \"parks\")"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user enters Krabi, then 4.\nState the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-err-in2",
+     "text": "The user enters 5. Tick (✓) one box to identify what happens when this program is run.\nt = input(\"Tickets? \")\nprint(t + 2)\nA It prints 7\nB It prints 52\nC It prints 5\nD It stops with an error\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The user enters 5. Tick (✓) one box to identify what happens when this program is run.\nt = input(\"Tickets? \")\nprint(t + 2)"
+      },
+      {
+       "type": "options",
+       "items": [
+        "It prints 7",
+        "It prints 52",
+        "It prints 5",
+        "It stops with an error"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-print-pick",
+     "text": "The variable total holds the total cost.\nTick (✓) one box to identify the line that shows the total cost on the screen.\nA print = (total)\nB print(total)\nC total = print\nD print(\"total\")\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The variable total holds the total cost.\nTick (✓) one box to identify the line that shows the total cost on the screen."
+      },
+      {
+       "type": "options",
+       "items": [
+        "print = (total)",
+        "print(total)",
+        "total = print",
+        "print(\"total\")"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-write-step1",
+     "text": "Write one line of Python that asks the user for the number of boxes. It stores the answer as an Integer in the variable boxes.\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Write one line of Python that asks the user for the number of boxes. It stores the answer as an Integer in the variable boxes."
+      },
+      {
+       "type": "lines",
+       "rows": 1
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-write-step2",
+     "text": "Write one line of Python that asks the user for the price of one box, like 3.75. It stores the answer as a Real in the variable price.\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Write one line of Python that asks the user for the price of one box, like 3.75. It stores the answer as a Real in the variable price."
+      },
+      {
+       "type": "lines",
+       "rows": 1
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-write-step3",
+     "text": "The variables boxes and price hold numbers.\nWrite one line of Python that prints the total cost of the boxes.\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The variables boxes and price hold numbers.\nWrite one line of Python that prints the total cost of the boxes."
+      },
+      {
+       "type": "lines",
+       "rows": 1
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-int-or-float",
+     "text": "A program uses input() for each value. Tick (✓) one box in each row to identify what should go round input().\nValue the user enters | int() | float()\nthe number of seats on a bus, like 42 | [ ] | [ ]\nthe price of a meal, like 45.50 | [ ] | [ ]\nthe number of laps of a race, like 8 | [ ] | [ ]\na distance in km, like 2.5 | [ ] | [ ]\n[4]",
+     "marks": 4,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A program uses input() for each value. Tick (✓) one box in each row to identify what should go round input()."
+      },
+      {
+       "type": "tickGrid",
+       "head": [
+        "Value the user enters",
+        "int()",
+        "float()"
+       ],
+       "rows": [
+        [
+         "the number of seats on a bus, like 42"
+        ],
+        [
+         "the price of a meal, like 45.50"
+        ],
+        [
+         "the number of laps of a race, like 8"
+        ],
+        [
+         "a distance in km, like 2.5"
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[4]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-write2",
+     "text": "Write a Python program that asks the user for the number of bags, then the weight of one bag in kg (like 2.5). It prints the total weight.\n[2]",
+     "marks": 2,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Write a Python program that asks the user for the number of bags, then the weight of one bag in kg (like 2.5). It prints the total weight."
+      },
+      {
+       "type": "lines",
+       "rows": 4
+      },
+      {
+       "type": "para",
+       "text": "[2]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-div-pick",
+     "text": "Tick (✓) one box to identify the output of this line:\nprint(8 / 2)\nA 4\nB 4.0\nC 8 / 2\nD 82\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Tick (✓) one box to identify the output of this line:\nprint(8 / 2)"
+      },
+      {
+       "type": "options",
+       "items": [
+        "4",
+        "4.0",
+        "8 / 2",
+        "82"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-div-out",
+     "text": "total = 20\neach = total / 4\nprint(each)\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "total = 20",
+        "each = total / 4",
+        "print(each)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "State the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-div-type",
+     "text": "a = 10\nb = a / 2\nState the data type of b after this program is run.\nData type ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "a = 10",
+        "b = a / 2"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "State the data type of b after this program is run."
+      },
+      {
+       "type": "line",
+       "label": "Data type"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-float-out",
+     "text": "w = float(input(\"Weight? \"))\nprint(w * 3)\nThe user enters 4.\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "w = float(input(\"Weight? \"))",
+        "print(w * 3)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The user enters 4.\nState the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-str-num",
+     "text": "1  print(\"7\" + \"2\")\n2  print(7 + 2)\nState the output of each line.\nLine 1 ........\nLine 2 ........\n[2]",
+     "marks": 2,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "numbered": true,
+       "lines": [
+        "print(\"7\" + \"2\")",
+        "print(7 + 2)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "State the output of each line."
+      },
+      {
+       "type": "line",
+       "label": "Line 1"
+      },
+      {
+       "type": "line",
+       "label": "Line 2"
+      },
+      {
+       "type": "para",
+       "text": "[2]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-str-join",
+     "text": "a = \"5\"\nprint(a + a)\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "a = \"5\"",
+        "print(a + a)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "State the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-copy-ab",
+     "text": "a = 5\nb = 9\na = b\nState the values of a and b after this program is run.\na ........\nb ........\n[2]",
+     "marks": 2,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "a = 5",
+        "b = 9",
+        "a = b"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "State the values of a and b after this program is run."
+      },
+      {
+       "type": "line",
+       "label": "a"
+      },
+      {
+       "type": "line",
+       "label": "b"
+      },
+      {
+       "type": "para",
+       "text": "[2]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-copy-sum",
+     "text": "x = 2\ny = 7\nx = y\ny = x\nprint(x + y)\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "x = 2",
+        "y = 7",
+        "x = y",
+        "y = x",
+        "print(x + y)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "State the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-trace-table",
+     "text": "1  n = 2\n2  n = n + 5\n3  n = n * 3\n4  n = n - 1\nComplete the table to show the value of n after each line.\nLine | n\n1 | 2\n2 | ........\n3 | ........\n4 | ........\n[3]",
+     "marks": 3,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "numbered": true,
+       "lines": [
+        "n = 2",
+        "n = n + 5",
+        "n = n * 3",
+        "n = n - 1"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Complete the table to show the value of n after each line."
+      },
+      {
+       "type": "table",
+       "head": [
+        "Line",
+        "n"
+       ],
+       "rows": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         ""
+        ],
+        [
+         "3",
+         ""
+        ],
+        [
+         "4",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[3]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-trace-out",
+     "text": "p = 3\np = p * 2\np = p + p\nprint(p)\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "p = 3",
+        "p = p * 2",
+        "p = p + p",
+        "print(p)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "State the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-trace-real",
+     "text": "c = 5\nc = c / 2\nc = c * 4\nprint(c)\nState the output from this program. [1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "code",
+       "lang": "python",
+       "lines": [
+        "c = 5",
+        "c = c / 2",
+        "c = c * 4",
+        "print(c)"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "State the output from this program. [1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-stage-first",
+     "text": "Tick (✓) one box to identify the first stage of a software project.\nA Build\nB Decide\nC Test\nD Design\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Tick (✓) one box to identify the first stage of a software project."
+      },
+      {
+       "type": "options",
+       "items": [
+        "Build",
+        "Decide",
+        "Test",
+        "Design"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-stage-design",
+     "text": "A pupil draws a flowchart for a new app.\nTick (✓) one box to identify the stage of the project.\nA Decide\nB Design\nC Build\nD Improve\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A pupil draws a flowchart for a new app.\nTick (✓) one box to identify the stage of the project."
+      },
+      {
+       "type": "options",
+       "items": [
+        "Decide",
+        "Design",
+        "Build",
+        "Improve"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-stage-build",
+     "text": "A pupil types the Python code for a new app.\nTick (✓) one box to identify the stage of the project.\nA Design\nB Test\nC Build\nD Decide\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A pupil types the Python code for a new app.\nTick (✓) one box to identify the stage of the project."
+      },
+      {
+       "type": "options",
+       "items": [
+        "Design",
+        "Test",
+        "Build",
+        "Decide"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-stage-improve",
+     "text": "People have used a new app. The team now adds a sound when a player wins.\nTick (✓) one box to identify the stage of the project.\nA Improve\nB Build\nC Decide\nD Test\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "People have used a new app. The team now adds a sound when a player wins.\nTick (✓) one box to identify the stage of the project."
+      },
+      {
+       "type": "options",
+       "items": [
+        "Improve",
+        "Build",
+        "Decide",
+        "Test"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-stage-before",
+     "text": "State the stage of a software project that comes just before Build.\nStage ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "State the stage of a software project that comes just before Build."
+      },
+      {
+       "type": "line",
+       "label": "Stage"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-stage-next",
+     "text": "A team has just finished testing its game.\nState the next stage of the project.\nStage ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A team has just finished testing its game.\nState the next stage of the project."
+      },
+      {
+       "type": "line",
+       "label": "Stage"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-stage-grid",
+     "text": "A team makes a spelling game. Tick (✓) one box in each row to identify the stage of each task.\nTask | Decide | Design | Build | Test | Improve\nType the Python code. | [ ] | [ ] | [ ] | [ ] | [ ]\nWrite down what the game must do. | [ ] | [ ] | [ ] | [ ] | [ ]\nPlay the game to find mistakes. | [ ] | [ ] | [ ] | [ ] | [ ]\nDraw the flowchart. | [ ] | [ ] | [ ] | [ ] | [ ]\nAdd more words after people play it. | [ ] | [ ] | [ ] | [ ] | [ ]\n[5]",
+     "marks": 5,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A team makes a spelling game. Tick (✓) one box in each row to identify the stage of each task."
+      },
+      {
+       "type": "tickGrid",
+       "head": [
+        "Task",
+        "Decide",
+        "Design",
+        "Build",
+        "Test",
+        "Improve"
+       ],
+       "rows": [
+        [
+         "Type the Python code."
+        ],
+        [
+         "Write down what the game must do."
+        ],
+        [
+         "Play the game to find mistakes."
+        ],
+        [
+         "Draw the flowchart."
+        ],
+        [
+         "Add more words after people play it."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[5]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-order2",
+     "text": "A team makes a times-table game. Put its tasks in the order of the stages of a software project.\nA: Draw the flowchart for the game.\nB: Ask players what to add, then add it.\nC: Write down what the game must do.\nD: Check the game gives the right answers.\nE: Type the Python code.\nOrder of the letters ........\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A team makes a times-table game. Put its tasks in the order of the stages of a software project.\nA: Draw the flowchart for the game.\nB: Ask players what to add, then add it.\nC: Write down what the game must do.\nD: Check the game gives the right answers.\nE: Type the Python code."
+      },
+      {
+       "type": "line",
+       "label": "Order of the letters"
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-plan-who",
+     "text": "Tick (✓) one box to identify a reason why a team writes a project plan.\nA The code will have fewer mistakes.\nB Everyone knows who does each task.\nC The program will look less messy.\nD The computer will run the program faster.\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Tick (✓) one box to identify a reason why a team writes a project plan."
+      },
+      {
+       "type": "options",
+       "items": [
+        "The code will have fewer mistakes.",
+        "Everyone knows who does each task.",
+        "The program will look less messy.",
+        "The computer will run the program faster."
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-plan-grid",
+     "text": "Tick (✓) one box in each row to identify whether each statement is a reason for writing a project plan.\nStatement | Reason | Not a reason\nEveryone knows who does each task. | [ ] | [ ]\nThe code has fewer mistakes. | [ ] | [ ]\nEach task has a deadline. | [ ] | [ ]\nThe program looks less messy. | [ ] | [ ]\nIt says what the game must do. | [ ] | [ ]\n[5]",
+     "marks": 5,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Tick (✓) one box in each row to identify whether each statement is a reason for writing a project plan."
+      },
+      {
+       "type": "tickGrid",
+       "head": [
+        "Statement",
+        "Reason",
+        "Not a reason"
+       ],
+       "rows": [
+        [
+         "Everyone knows who does each task."
+        ],
+        [
+         "The code has fewer mistakes."
+        ],
+        [
+         "Each task has a deadline."
+        ],
+        [
+         "The program looks less messy."
+        ],
+        [
+         "It says what the game must do."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "[5]"
+      }
+     ]
+    },
+    {
+     "qid": "y7f-plan-deadline",
+     "text": "A project plan gives each task a deadline.\nExplain why this helps the team.\n[1]",
+     "marks": 1,
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A project plan gives each task a deadline.\nExplain why this helps the team."
+      },
+      {
+       "type": "lines",
+       "rows": 2
+      },
+      {
+       "type": "para",
+       "text": "[1]"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "setId": "y10-unit3-1-practice",
    "title": "Unit 3.1 Revision: All Topics",
    "year": "Year 10",
@@ -13208,6 +14717,10 @@
     "y10c-own-alu-cu",
     "y10c-own-pc-inc",
     "y10c-own-von",
+    "y10c-own-in-cpu",
+    "y10c-own-reg-or-not",
+    "y10c-own-cu-alu",
+    "y10c-own-fetch-regs",
     "y10p-23j13-2a",
     "y10p-23j13-2b",
     "y10p-23n11-1d",
@@ -13231,6 +14744,9 @@
     "y10p-own-cache-compare",
     "y10p-own-terms",
     "y10p-own-billion",
+    "y10p-own-split",
+    "y10p-own-combined",
+    "y10p-own-compare",
     "y10i-23n12-3c",
     "y10i-24j12-5b",
     "y10i-26j13-3c",
@@ -14118,6 +15634,176 @@
     "ns-23j12-2d",
     "ns-25j11-2ci",
     "y11g-24n23-8"
+   ],
+   "ordered": true
+  },
+  {
+   "setId": "y10-fix-sensors",
+   "title": "Fix: Sensors and Microprocessors",
+   "year": "Year 10",
+   "unit": "3.1 Computer Architecture",
+   "questions": [],
+   "qids": [
+    "y10s-own-adc",
+    "y10s-own-adc-fde",
+    "y10s-own-stored",
+    "y10s-own-heater",
+    "y10s-own-cooling",
+    "y10s-own-lights",
+    "y10s-own-actuator",
+    "y10s-own-who",
+    "y10s-own-order",
+    "y10s-own-fridge",
+    "y10s-26j11-7cii",
+    "y10s-23j11-5b",
+    "y10s-22n12-2a",
+    "y10s-21n11-9b",
+    "y10s-21j11-5",
+    "y10s-22m12-6",
+    "y10s-21j12-5b"
+   ],
+   "ordered": true
+  },
+  {
+   "setId": "y10-fix-clock-cores",
+   "title": "Fix: Clock Speed and Cores",
+   "year": "Year 10",
+   "unit": "3.1 Computer Architecture",
+   "questions": [],
+   "qids": [
+    "y10p-own-pick-clock",
+    "y10p-23n13-3c",
+    "y10p-23n12-3ai",
+    "y10p-own-billion",
+    "y10p-own-ghz",
+    "y10p-24m12-2bi",
+    "y10p-26j12-2d",
+    "y10p-23n12-3aii",
+    "y10p-25j11-5c",
+    "y10p-23j13-2a",
+    "y10p-25n12-4b",
+    "y10p-24m12-2bii",
+    "y10p-own-split",
+    "y10p-26j11-2b",
+    "y10p-23j13-2b",
+    "y10p-own-combined",
+    "y10p-own-compare",
+    "y10p-24j13-8d",
+    "y10p-25n12-4c"
+   ],
+   "ordered": true
+  },
+  {
+   "setId": "y10-fix-cpu-fde",
+   "title": "Fix: CPU Parts and the FDE Cycle",
+   "year": "Year 10",
+   "unit": "3.1 Computer Architecture",
+   "questions": [],
+   "qids": [
+    "y10c-own-pick-reg",
+    "y10c-own-in-cpu",
+    "y10c-own-reg-or-not",
+    "y10c-23n11-1c",
+    "y10i-25j11-5b",
+    "y10c-own-alu-cu",
+    "y10c-26j11-2aiii",
+    "y10c-own-cu-alu",
+    "y10i-25n13-2b",
+    "y10c-21m12-8bi",
+    "y10c-own-pc-inc",
+    "y10c-23n12-3b",
+    "y10c-23n11-1ei",
+    "y10c-25n13-2bii",
+    "y10c-25n13-2a",
+    "y10c-own-order",
+    "y10c-own-fetch-regs",
+    "y10c-22j11-2a",
+    "y10i-24n11-5b",
+    "y10i-25n12-4a"
+   ],
+   "ordered": true
+  },
+  {
+   "setId": "y7-fix-path-1",
+   "title": "Fix Path 1: input() and Data Types",
+   "year": "Year 7",
+   "unit": "Unit 2 Text-based Programming",
+   "questions": [],
+   "qids": [
+    "y7f-str-join",
+    "y7f-str-num",
+    "y7f-in-type",
+    "y7f-join3",
+    "y7x-err-in",
+    "y7f-err-in2",
+    "y7f-which-int",
+    "y7x-which",
+    "y7x-int-in",
+    "y7f-trace-out",
+    "y7x-comma",
+    "y7x-line",
+    "y7f-str-fix",
+    "y7f-div-out",
+    "y7f-write-step1",
+    "y7f-write-step2",
+    "y7f-write-step3",
+    "y7x-write"
+   ],
+   "ordered": true
+  },
+  {
+   "setId": "y7-fix-path-2",
+   "title": "Fix Path 2: Joining, Errors and Printing",
+   "year": "Year 7",
+   "unit": "Unit 2 Text-based Programming",
+   "questions": [],
+   "qids": [
+    "y7f-in-type",
+    "y7f-join3",
+    "y7f-str-num",
+    "y7x-err-in",
+    "y7f-err-in2",
+    "y7x-comma",
+    "y7f-comma2",
+    "y7f-div-pick",
+    "y7f-div-out",
+    "y7t-own-div",
+    "y7f-int-or-float",
+    "y7f-print-pick",
+    "y7f-write-step3",
+    "y7x-write",
+    "y7f-write2",
+    "y7f-plan-who",
+    "y7f-plan-grid",
+    "y7x-plan-why"
+   ],
+   "ordered": true
+  },
+  {
+   "setId": "y7-fix-path-3",
+   "title": "Fix Path 3: Real Numbers, Copies and Plans",
+   "year": "Year 7",
+   "unit": "Unit 2 Text-based Programming",
+   "questions": [],
+   "qids": [
+    "y7f-div-pick",
+    "y7f-div-out",
+    "y7f-trace-real",
+    "y7x-float-in",
+    "y7f-float-out",
+    "y7f-copy-ab",
+    "y7x-copy",
+    "y7f-copy-sum",
+    "y7f-lead0",
+    "y7t-own-phonewhy",
+    "y7f-err-in2",
+    "y7f-which-int",
+    "y7f-write2",
+    "y7f-stage-grid",
+    "y7x-order",
+    "y7f-order2",
+    "y7f-plan-grid",
+    "y7x-plan-why"
    ],
    "ordered": true
   }
